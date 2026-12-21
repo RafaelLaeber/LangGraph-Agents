@@ -1,5 +1,6 @@
 import { readEvents } from './sse'
 import type {
+  ApprovalDecision,
   AuthResponse,
   ChatEvent,
   ConversationDetail,
@@ -168,18 +169,31 @@ export const api = {
   clearDocuments: () => json<{ removed: number }>('/api/documents', { method: 'DELETE' }),
 }
 
-/** Abre o stream SSE do chat. Lança ApiError se a resposta inicial falhar (401, 404, 422...). */
-export async function* streamChat(
-  conversationId: string | null,
-  message: string,
+async function* openStream(
+  path: string,
+  body: unknown,
   signal?: AbortSignal,
 ): AsyncGenerator<ChatEvent> {
-  const res = await send('/api/chat', {
+  const res = await send(path, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream' },
-    body: JSON.stringify({ conversation_id: conversationId, message }),
+    body: JSON.stringify(body),
     signal,
   })
   if (!res.body) throw new ApiError(0, 'A resposta do servidor veio vazia.')
   yield* readEvents(res.body)
+}
+
+/** Abre o stream SSE do chat. Lança ApiError se a resposta inicial falhar (401, 404, 409, 422...). */
+export function streamChat(conversationId: string | null, message: string, signal?: AbortSignal) {
+  return openStream('/api/chat', { conversation_id: conversationId, message }, signal)
+}
+
+/** Retoma uma execução pausada com a decisão da pessoa. Mesmos eventos (e erros) do chat. */
+export function streamResume(
+  conversationId: string,
+  decision: ApprovalDecision,
+  signal?: AbortSignal,
+) {
+  return openStream('/api/chat/resume', { conversation_id: conversationId, ...decision }, signal)
 }

@@ -2,6 +2,8 @@
 
 from typing import Any
 
+from langchain_core.embeddings import Embeddings
+from langchain_core.language_models import BaseChatModel
 from langchain_openai import ChatOpenAI, OpenAIEmbeddings
 from langsmith import traceable
 from langsmith.run_helpers import get_current_run_tree
@@ -54,9 +56,13 @@ class TracedOpenAIEmbeddings(OpenAIEmbeddings):
         return super().embed_documents(texts, chunk_size)
 
 
-def get_chat_model() -> ChatOpenAI:
-    """Cria o modelo de chat configurado no Settings"""
+def get_chat_model() -> BaseChatModel:
+    """Cria o modelo de chat configurado no Settings (simulado no modo offline)."""
     settings = get_settings()
+    if settings.vega_offline:
+        from agentic_rag.offline import OfflineChatModel
+
+        return OfflineChatModel()
     return ChatOpenAI(
         model=settings.llm_model,
         openai_api_key=settings.openai_api_key,
@@ -65,9 +71,13 @@ def get_chat_model() -> ChatOpenAI:
     )
 
 
-def get_embeddings() -> TracedOpenAIEmbeddings:
+def get_embeddings() -> Embeddings:
     """Cria o modelo de embeddings configurado no Settings (com trace no LangSmith)."""
     settings = get_settings()
+    if settings.vega_offline:
+        from agentic_rag.offline import OfflineEmbeddings
+
+        return OfflineEmbeddings()
     return TracedOpenAIEmbeddings(
         model=settings.embedding_model, openai_api_key=settings.openai_api_key
     )

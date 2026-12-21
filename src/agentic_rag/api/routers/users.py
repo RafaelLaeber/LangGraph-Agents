@@ -18,6 +18,7 @@ from agentic_rag.auth.store import (
 )
 from agentic_rag.memory.conversations import delete_user_conversations
 from agentic_rag.memory.store import delete_all_user_memories, get_memory_store
+from agentic_rag.multiagent.reimbursement import delete_user_reimbursements
 
 logger = logging.getLogger(__name__)
 
@@ -117,6 +118,7 @@ def delete(admin: AdminUser, agent: AgentDep, user_id: str = UserId) -> Response
 
     for thread_id in delete_user_conversations(user_id):
         agent.checkpointer.delete_thread(thread_id)  # type: ignore[union-attr]
+    delete_user_reimbursements(user_id)
     removed = delete_all_user_memories(get_memory_store(), user_id)
     logger.info("Usuário %s apagado (%d memória(s))", user_id, removed)
     return Response(status_code=status.HTTP_204_NO_CONTENT)

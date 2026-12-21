@@ -3,6 +3,7 @@ import type { KeyboardEvent } from 'react'
 import { api } from '../api/client'
 import type { Meta } from '../api/types'
 import { useAuth } from '../auth/AuthContext'
+import ApprovalCard from '../components/ApprovalCard'
 import { GearIcon, MenuIcon, SendIcon } from '../components/Icons'
 import Markdown from '../components/Markdown'
 import SettingsDialog from '../components/SettingsDialog'
@@ -36,8 +37,12 @@ function MessageView({ message }: { message: UiMessage }) {
   }
   return (
     <div className="msg msg-assistant">
-      <ToolsBlock tools={message.tools} />
-      <Markdown text={message.content} />
+      <ToolsBlock
+        tools={message.tools}
+        agents={message.agents}
+        verifications={message.verifications}
+      />
+      {message.content && <Markdown text={message.content} />}
     </div>
   )
 }
@@ -60,14 +65,22 @@ export default function ChatPage() {
     if (!draft && inputRef.current) inputRef.current.style.height = 'auto'
   }, [draft])
 
-  const { messages, live, busy } = chat
+  const { messages, live, busy, approval } = chat
   useEffect(() => {
     endRef.current?.scrollIntoView({ block: 'end' })
-  }, [messages, live])
+  }, [messages, live, approval])
+
+  // Depois de decidida a aprovação, o foco volta para o campo de mensagem.
+  const hadApproval = useRef(false)
+  useEffect(() => {
+    if (hadApproval.current && !approval && !busy) inputRef.current?.focus()
+    if (approval) hadApproval.current = true
+    else if (!busy) hadApproval.current = false
+  }, [approval, busy])
 
   if (!user) return null
   const firstName = user.name.trim().split(/\s+/)[0] ?? user.name
-  const empty = messages.length === 0 && !live
+  const empty = messages.length === 0 && !live && !approval
 
   function closeOnMobile() {
     if (!window.matchMedia(DESKTOP).matches) setSidebarOpen(false)
@@ -75,9 +88,12 @@ export default function ChatPage() {
 
   function submit(text: string) {
     const value = text.trim()
-    if (!value || busy) return
+    if (!value || busy || approval) return
     setDraft('')
-    void chat.send(value)
+    // Mensagem recusada pelo servidor volta para o campo, a menos que já haja outro texto.
+    void chat.send(value).then((accepted) => {
+      if (!accepted) setDraft((current) => current || value)
+    })
   }
 
   function onKeyDown(e: KeyboardEvent<HTMLTextAreaElement>) {
@@ -160,7 +176,11 @@ export default function ChatPage() {
                 ))}
                 {live && (
                   <div className="msg msg-assistant" aria-busy="true">
-                    <ToolsBlock tools={live.tools} />
+                    <ToolsBlock
+                      tools={live.tools}
+                      agents={live.agents}
+                      verifications={live.verifications}
+                    />
                     {live.text ? (
                       <div className="streaming">
                         <Markdown text={live.text} />
@@ -176,6 +196,14 @@ export default function ChatPage() {
                   </div>
                 )}
               </div>
+            )}
+            {approval && (
+              <ApprovalCard
+                key={`${chat.activeId}-${JSON.stringify(approval)}`}
+                approval={approval}
+                busy={busy}
+                onDecide={(decision) => void chat.resume(decision)}
+              />
             )}
             {chat.loadError && (
               <div className="msg msg-error" role="alert">
@@ -197,7 +225,11 @@ export default function ChatPage() {
               rows={1}
               value={draft}
               maxLength={4000}
-              placeholder="Pergunte sobre as políticas da empresa"
+              placeholder={
+                approval ? 'Aguardando sua aprovação' : 'Pergunte sobre as políticas da empresa'
+              }
+              disabled={approval !== null}
+              aria-describedby={approval ? 'composer-hint' : undefined}
               onChange={(e) => {
                 setDraft(e.target.value)
                 autosize(e.target)
@@ -208,12 +240,17 @@ export default function ChatPage() {
               className="send"
               type="button"
               aria-label="Enviar"
-              disabled={busy || !draft.trim()}
+              disabled={busy || approval !== null || !draft.trim()}
               onClick={() => submit(draft)}
             >
               <SendIcon />
             </button>
           </div>
+          {approval && (
+            <p className="composer-hint" id="composer-hint">
+              Aprove, edite ou rejeite a solicitação acima para continuar a conversa.
+            </p>
+          )}
           <p className="disclaimer">
             As respostas podem apresentar imprecisões. Considere revisar em fontes confiáveis.
           </p>

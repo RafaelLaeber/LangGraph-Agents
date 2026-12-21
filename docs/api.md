@@ -38,6 +38,11 @@ type UploadCheck = {
   name: string; size: number; ok: boolean; error: string | null;
   injection_signals: string[]; replaces: boolean;
 };
+type Approval = {
+  id: string; category: string; description: string;
+  expense_brl: number; amount_brl: number; limit_brl: number | null;
+  requires_director: boolean; warnings: string[];
+};
 type IngestionResult = { total: number; added: number; deleted: number };
 ```
 
@@ -89,14 +94,20 @@ type IngestionResult = { total: number; added: number; deleted: number };
 | Método | Rota | Auth | Resposta |
 |---|---|---|---|
 | GET | `/` | sim | `ConversationSummary[]`, da mais recente para a mais antiga (até `CONVERSATIONS_MAX_ITEMS`) |
-| GET | `/{id}` | sim | `{"id": str, "title": str, "messages": Message[]}`; `404` se não existir ou for de outro usuário |
+| GET | `/{id}` | sim | `{"id": str, "title": str, "messages": Message[], "pending_approval": Approval \| null}`; `404` se não existir ou for de outro usuário |
 | DELETE | `/{id}` | sim | `204`; apaga histórico e checkpoint; `404` se não for do usuário |
 
 ### Chat (`/api/chat`)
 
 `POST /api/chat` (auth), corpo `{"conversation_id": str | null, "message": str}` (`message` de 1 a
 4000 caracteres após `strip`). `conversation_id: null` começa uma conversa nova. Um id que já
-existe e é de outro usuário responde `404`.
+existe e é de outro usuário responde `404`. Responde `409` se a conversa já tem um turno em andamento
+(double-texting) ou uma aprovação pendente.
+
+`POST /api/chat/resume` (auth) retoma uma execução pausada: `{"conversation_id": str, "action":
+"approve" | "edit" | "reject", "changes"?: {"amount_brl": number}, "comment"?: str}`. Devolve o
+mesmo fluxo SSE. `404` se a conversa não for do usuário, `409` se não houver nada pendente. A alçada
+vem do usuário logado: administrador decide como diretor.
 
 A resposta é `text/event-stream` (SSE). Como é `POST`, o frontend lê com `fetch` + `ReadableStream`
 (não `EventSource`). Cada evento tem a forma:
@@ -113,25 +124,43 @@ data: <json>
 | `token` | `{"text": str}` | Pedaço da resposta conforme o modelo escreve |
 | `reset` | `{}` | Descarte o texto recebido até aqui: o modelo vai chamar uma tool |
 | `tool` | `{"name": str, "args": {...}}` | O agente chamou uma ferramenta |
-| `answer` | `{"content": str, "tools": ToolCall[]}` | Resposta final completa (substitui o texto dos `token`) |
+| `agent` | `{"agent": str, "label": str, "status": "working" \| "completed" \| "failed", "task_id": str}` | Mudança de estado de uma tarefa A2A |
+| `verification` | `{"decision": "aprovar" \| "revisar" \| "escalar", "score": number, "votes": [...]}` | Resultado de uma rodada de consenso |
+| `approval` | `Approval` | A execução parou à espera de uma pessoa; não haverá `answer` neste fluxo |
+| `answer` | `{"content": str, "tools": ToolCall[], "result": object}` | Resposta final completa (substitui o texto dos `token`), com rota, agentes, fontes e votos em `result` |
 | `error` | `{"message": str}` | O turno falhou e foi desfeito; mensagem amigável, sem detalhe técnico |
 | `done` | `{}` | Sempre o último |
 
-Regras do backend (as mesmas do Streamlit antigo):
-- Só tokens do nó `model` viram `token` (o resumo também chama o LLM).
-- Nos `updates`, só os nós `model` e `PromptProtection.before_agent` são lidos.
+Regras do backend:
+- Só tokens do nó `supervisor` viram `token` (roteador, especialistas e verificadores também chamam o LLM).
 - Em falha: log com `logger.exception`, `rollback_turn` e evento `error`. O turno não entra no
   histórico.
 - Em sucesso: `save_turn` grava pergunta e resposta juntas antes do `answer`.
 - Conversa sem checkpoint mas com histórico salvo: reconstrói o contexto com `to_agent_messages`.
+
+### Agentes A2A (`/api/a2a`)
+
+| Método | Rota | Auth | Resposta |
+|---|---|---|---|
+| GET | `/.well-known/agent-card.json` (na raiz do servidor) | não | Cartão do sistema |
+| GET | `/` | não | Cartões de todos os agentes |
+| GET | `/{agente}/.well-known/agent-card.json` | não | Cartão de um agente |
+| POST | `/{agente}` | sim | JSON-RPC 2.0: `message/send` (devolve a tarefa em `submitted`), `tasks/get` e `tasks/cancel` |
+
+Cada usuário só vê as próprias tarefas; a de outro responde como inexistente (`-32001`).
+
+### Reembolsos (`/api/reimbursements`)
+
+`GET /` (auth): reembolsos decididos do usuário, com valor proposto, valor decidido, status
+(`aprovado`, `aguardando_diretor`, `rejeitado`), quem decidiu e quando.
 
 ### Base de conhecimento (`/api/documents`, só admin)
 
 | Método | Rota | Corpo | Resposta |
 |---|---|---|---|
 | GET | `/` | | `DataFile[]` (arquivos de `data/raw`, por nome) |
-| DELETE | `/` | | `{"removed": int}`: apaga todos os arquivos de `data/raw` e todos os chunks do Astra; falha do Astra responde `502` (nada é apagado) |
-| DELETE | `/{name}` | | `204`; apaga um arquivo de `data/raw` e os chunks dele no Astra. `404` se não existir, `502` se o Astra falhar (nada é apagado) |
+| DELETE | `/` | | `{"removed": int}`: apaga todos os arquivos de `data/raw` e todos os chunks do vector store; falha do vector store responde `502` (nada é apagado) |
+| DELETE | `/{name}` | | `204`; apaga um arquivo de `data/raw` e os chunks dele no vector store. `404` se não existir, `502` se o vector store falhar (nada é apagado) |
 | POST | `/check` | `multipart/form-data`, campo `files` (um ou mais) | `UploadCheck[]`, sem gravar nada |
 | POST | `/` | `multipart/form-data`, campo `files` | `{"saved": str[], "errors": [{"name": str, "message": str}], "ingestion": IngestionResult \| null, "ingestion_error": str \| null}` |
 | POST | `/ingest` | | `IngestionResult`; falha da ingestão responde `502` com `detail` |

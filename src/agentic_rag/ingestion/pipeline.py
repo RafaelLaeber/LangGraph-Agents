@@ -5,7 +5,6 @@ import json
 import logging
 from dataclasses import asdict, dataclass
 
-from langchain_astradb import AstraDBVectorStore
 from langchain_core.documents import Document
 from langsmith import traceable
 
@@ -40,13 +39,6 @@ def _chunk_id(chunk: Document) -> str:
     return hashlib.sha256(key.encode("utf-8")).hexdigest()
 
 
-def _existing_ids(vector_store: AstraDBVectorStore) -> set[str]:
-    """IDs de todos os chunks hoje na collection (só o _id, sem texto nem vetor)."""
-    vector_store.astra_env.ensure_db_setup()
-    cursor = vector_store.astra_env.collection.find({}, projection={"_id": True})
-    return {str(doc["_id"]) for doc in cursor}
-
-
 @traceable(
     run_type="chain",
     name="sync_chunks",
@@ -61,7 +53,7 @@ def _sync_chunks(chunks: list[Document]) -> IngestionResult:
     """
     by_id = {_chunk_id(chunk): chunk for chunk in chunks}  # chunks idênticos viram um só
     vector_store = get_vector_store()
-    existing = _existing_ids(vector_store)
+    existing = vector_store.list_ids()
 
     new_ids = [chunk_id for chunk_id in by_id if chunk_id not in existing]
     if new_ids:
@@ -120,7 +112,7 @@ def run_ingestion() -> IngestionResult:
 def clear_knowledge_base() -> int:
     """Apaga todos os chunks da collection e todos os arquivos de `data_dir`.
 
-    O índice é limpo primeiro: se o Astra falhar, nada foi apagado. Se a remoção de um
+    O índice é limpo primeiro: se o banco falhar, nada foi apagado. Se a remoção de um
     arquivo falhar depois, o erro sobe e a pasta pode ficar com arquivos já sem índice
     (rodar a ingestão resolve).
 
@@ -129,7 +121,7 @@ def clear_knowledge_base() -> int:
     """
     settings = get_settings()
     vector_store = get_vector_store()
-    ids = list(_existing_ids(vector_store))
+    ids = list(vector_store.list_ids())
     if ids:
         vector_store.delete(ids=ids)
 
@@ -144,7 +136,7 @@ def clear_knowledge_base() -> int:
 
 
 def delete_document(name: str) -> bool:
-    """Apaga um arquivo de `data_dir` e os chunks dele no Astra (índice primeiro).
+    """Apaga um arquivo de `data_dir` e os chunks dele no vector store (índice primeiro).
 
     Returns:
         `False` se não existir um arquivo com esse nome em `data_dir`.
@@ -152,7 +144,7 @@ def delete_document(name: str) -> bool:
     path = get_settings().data_dir / safe_filename(name)
     if not path.is_file() or path.name.startswith("."):
         return False
-    get_vector_store().delete_by_metadata_filter({"source": path.name})
+    get_vector_store().delete_source(path.name)
     path.unlink()
     logger.info("Documento removido: %s", path.name)
     return True

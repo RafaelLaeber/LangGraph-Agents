@@ -10,6 +10,8 @@ from typing import Any
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
 
+from agentic_rag.multiagent.reimbursement import HumanDecision
+
 
 class ErrorOut(BaseModel):
     """Erro da API. A mensagem está em português e pode ser mostrada direto ao usuário."""
@@ -231,6 +233,15 @@ class ConversationOut(BaseModel):
     id: str = Field(description="Id da conversa.")
     title: str = Field(description="Título da conversa.")
     messages: list[MessageOut] = Field(description="Mensagens, da mais antiga para a mais nova.")
+    pending_approval: dict[str, Any] | None = Field(
+        default=None, description="Reembolso à espera de decisão (mesmo formato de `approval`)."
+    )
+
+
+class ResumeIn(HumanDecision):
+    """Decisão sobre a aprovação pendente de uma conversa."""
+
+    conversation_id: str = Field(description="Conversa pausada.")
 
 
 class ChatIn(BaseModel):

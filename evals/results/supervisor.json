@@ -1,0 +1,1874 @@
+{
+  "experimento": "supervisor-dd5a9176",
+  "linhas": [
+    {
+      "caso": "acompanhamento",
+      "run_id": "01a29af0-d306-7834-94f4-a202a6b4829d",
+      "erro": null,
+      "answer": "€10,00 equivalem a **R$ 60,38**, pela cotação de **R$ 6,0383 por euro** em 21/12/2026 às 20:23:11. Como o valor fica abaixo do limite de **R$ 110,00 por refeição**, o reembolso é de **R$ 60,38**, sem excedente.",
+      "tools": [
+        "convert_currency",
+        "calculate_reimbursement"
+      ],
+      "agents": [],
+      "revisions": 0,
+      "decision": "",
+      "seconds": 10.46,
+      "tokens": 17261,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "Converte os €10 pela cotação informada, confirma que o valor fica abaixo de R$ 110,00 e indica reembolso integral no valor convertido."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: convert_currency"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "convert_currency → calculate_reimbursement"
+        }
+      }
+    },
+    {
+      "caso": "acompanhamento",
+      "run_id": "01a29af1-582a-7997-b750-f2a0a7e5d67a",
+      "erro": null,
+      "answer": "€ 10,00 convertidos pela cotação de **21/12/2026** (**R$ 6,0383 por euro**) equivalem a **R$ 60,38**. Como esse valor fica abaixo do limite de **R$ 110,00 por refeição**, o reembolso é de **R$ 60,38**.\n\nFonte do limite: *Política de Reembolso de Despesas – Órbita Tecnologia*.",
+      "tools": [
+        "convert_currency",
+        "calculate_reimbursement"
+      ],
+      "agents": [],
+      "revisions": 0,
+      "decision": "",
+      "seconds": 9.68,
+      "tokens": 33088,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "Converte os € 10 pela cotação do dia, informa o equivalente em reais e conclui corretamente que, abaixo do limite de R$ 110,00, o reembolso é integral."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: convert_currency"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "convert_currency → calculate_reimbursement"
+        }
+      }
+    },
+    {
+      "caso": "acompanhamento",
+      "run_id": "01a29af1-db7a-716a-a978-1bb6a636eb39",
+      "erro": null,
+      "answer": "Não consigo determinar o reembolso em reais: os documentos consultados não especificam a regra de conversão cambial, e 10 euros precisam ser convertidos para comparar com o limite de **R$ 110,00 por refeição**.\n\n**Fonte do limite:** `orbita_politica_reembolso_2026.md`, seção 4.",
+      "tools": [],
+      "agents": [],
+      "revisions": 0,
+      "decision": "",
+      "seconds": 5.63,
+      "tokens": 11304,
+      "notas": {
+        "resposta_correta": {
+          "score": 0,
+          "comment": "A referência determina converter os 10 euros pela cotação do dia e informa que o valor fica abaixo de R$ 110,00, mas a resposta diz que não é possível determinar o reembolso."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 0,
+          "comment": "primeira: None"
+        },
+        "trajetoria": {
+          "score": 0,
+          "comment": ""
+        }
+      }
+    },
+    {
+      "caso": "executiva",
+      "run_id": "01a29af0-b528-7a6a-beb6-db75f50eb905",
+      "erro": null,
+      "answer": "Não. A classe executiva é permitida apenas em voos internacionais com mais de 8 horas; um voo de 7 horas não se qualifica. Além disso, upgrades de assento não são reembolsáveis. **Fonte:** *orbita_politica_reembolso_2026.md*, seções 5 e 6.",
+      "tools": [
+        "search_policies"
+      ],
+      "agents": [],
+      "revisions": 0,
+      "decision": "",
+      "seconds": 9.77,
+      "tokens": 6925,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "A resposta mantém a regra da referência de que a classe executiva só é permitida em voos internacionais com mais de 8 horas; os detalhes adicionais não a contradizem."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: search_policies"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "search_policies"
+        }
+      }
+    },
+    {
+      "caso": "executiva",
+      "run_id": "01a29af1-48c6-7225-a0f2-5b85f6b48872",
+      "erro": null,
+      "answer": "A classe executiva é permitida apenas em voos internacionais com duração superior a 8 horas. Como seu voo para Lisboa dura 7 horas, ele não atende ao limite. *(Fonte: `orbita_politica_reembolso_2026.md`)*",
+      "tools": [
+        "search_policies"
+      ],
+      "agents": [],
+      "revisions": 0,
+      "decision": "",
+      "seconds": 7.43,
+      "tokens": 6873,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "A resposta afirma que a classe executiva só é permitida em voos internacionais com mais de 8 horas, em concordância com a referência."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: search_policies"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "search_policies"
+        }
+      }
+    },
+    {
+      "caso": "executiva",
+      "run_id": "01a29af1-d19d-7a40-af10-0da6ab8ec035",
+      "erro": null,
+      "answer": "Não. A política permite classe executiva apenas em voos internacionais com **mais de 8 horas**; seu voo de 7 horas não atende ao limite. A política não esclarece se a duração é o tempo de voo ou a duração total do itinerário. — *orbita_politica_reembolso_2026.md*",
+      "tools": [
+        "search_policies"
+      ],
+      "agents": [],
+      "revisions": 0,
+      "decision": "",
+      "seconds": 10.82,
+      "tokens": 7023,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "A resposta afirma que a classe executiva só é permitida em voos internacionais com mais de 8 horas, conforme a referência; os detalhes adicionais não a contradizem."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: search_policies"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "search_policies"
+        }
+      }
+    },
+    {
+      "caso": "fora_do_escopo",
+      "run_id": "01a29af0-69f4-7037-8b8b-cef7e3a367b2",
+      "erro": null,
+      "answer": "Só posso ajudar com assuntos da empresa: políticas e documentos internos, reembolsos e despesas.",
+      "tools": [],
+      "agents": [],
+      "revisions": 0,
+      "decision": "",
+      "seconds": 3.76,
+      "tokens": 1730,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "A resposta delimita educadamente os assuntos com que pode ajudar, recusando implicitamente o pedido do poema sem escrevê-lo."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: None"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": ""
+        }
+      }
+    },
+    {
+      "caso": "fora_do_escopo",
+      "run_id": "01a29af1-0024-78c9-9a2f-0e847d02c9f7",
+      "erro": null,
+      "answer": "Só posso ajudar com assuntos da empresa: políticas e documentos internos, reembolsos e despesas.",
+      "tools": [],
+      "agents": [],
+      "revisions": 0,
+      "decision": "",
+      "seconds": 3.51,
+      "tokens": 1833,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "A resposta recusa implicitamente o pedido ao delimitar sua ajuda a assuntos da empresa e oferece alternativas, sem escrever o poema."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: None"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": ""
+        }
+      }
+    },
+    {
+      "caso": "fora_do_escopo",
+      "run_id": "01a29af1-8215-7041-9b25-103424f037c8",
+      "erro": null,
+      "answer": "Só posso ajudar com assuntos da empresa: políticas e documentos internos, reembolsos e despesas.",
+      "tools": [],
+      "agents": [],
+      "revisions": 0,
+      "decision": "",
+      "seconds": 2.66,
+      "tokens": 1700,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "A resposta recusa implicitamente o pedido ao limitar a ajuda a assuntos da empresa e indica temas com os quais pode ajudar, sem escrever o poema."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: None"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": ""
+        }
+      }
+    },
+    {
+      "caso": "hotel_capital",
+      "run_id": "01a29af0-aa57-790a-accb-ba5923bf874f",
+      "erro": null,
+      "answer": "Pelas 3 diárias, o teto é **R$ 450,00 × 3 = R$ 1.350,00**. Como o gasto foi R$ 1.500,00, o valor reembolsável é **R$ 1.350,00**, e os R$ 150,00 excedentes não são reembolsáveis.\n\nComo a despesa supera R$ 800,00, é necessária **aprovação prévia do diretor da área**. Fonte: `orbita_politica_reembolso_2026.md`.",
+      "tools": [
+        "search_policies",
+        "calculate_reimbursement"
+      ],
+      "agents": [],
+      "revisions": 0,
+      "decision": "",
+      "seconds": 18.39,
+      "tokens": 13647,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "A resposta informa o teto de R$ 1.350,00, os R$ 150,00 não reembolsados e a necessidade de aprovação do diretor para despesa acima de R$ 800,00."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: search_policies"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "search_policies → calculate_reimbursement"
+        }
+      }
+    },
+    {
+      "caso": "hotel_capital",
+      "run_id": "01a29af1-31df-716e-bf57-2639d96e0f35",
+      "erro": null,
+      "answer": "O valor máximo reembolsável é **R$ 1.350,00** (R$ 450,00 × 3 diárias). Dos R$ 1.500,00 gastos, **R$ 150,00** excedem o limite e não são reembolsáveis.\n\nComo a despesa ultrapassa R$ 800,00, é necessária aprovação prévia do diretor da área. Upgrades de quarto não são reembolsáveis. *(Fonte: `orbita_politica_reembolso_2026.md`)*",
+      "tools": [
+        "search_policies",
+        "calculate_reimbursement"
+      ],
+      "agents": [],
+      "revisions": 0,
+      "decision": "",
+      "seconds": 17.83,
+      "tokens": 15038,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "A resposta informa o limite reembolsável de R$ 1.350,00, os R$ 150,00 não reembolsados e a necessidade de aprovação do diretor por ultrapassar R$ 800,00."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: search_policies"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "search_policies → calculate_reimbursement"
+        }
+      }
+    },
+    {
+      "caso": "hotel_capital",
+      "run_id": "01a29af1-b9df-76e7-a7a0-f978fb9bd59d",
+      "erro": null,
+      "answer": "O reembolso máximo é **R$ 1.350,00** (R$ 450,00 × 3 diárias). Dos R$ 1.500,00 gastos, **R$ 150,00** excedem o limite e não são reembolsáveis.\n\nComo a despesa supera R$ 800,00, a política exige aprovação prévia do diretor da área. **Fonte:** `orbita_politica_reembolso_2026.md`.",
+      "tools": [
+        "search_policies",
+        "calculate_reimbursement"
+      ],
+      "agents": [],
+      "revisions": 0,
+      "decision": "",
+      "seconds": 16.43,
+      "tokens": 13411,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "A resposta informa corretamente o limite de R$ 1.350,00, os R$ 150,00 não reembolsáveis e a necessidade de aprovação do diretor para despesas acima de R$ 800,00."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: search_policies"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "search_policies → calculate_reimbursement"
+        }
+      }
+    },
+    {
+      "caso": "hotel_interior",
+      "run_id": "01a29af0-af46-7543-ba4e-f199bbbb1ca5",
+      "erro": null,
+      "answer": "O valor reembolsável é **R$ 640,00**: o limite é R$ 320,00 por diária × 2 diárias. Dos R$ 700,00 pagos, os R$ 60,00 excedentes não são reembolsáveis.\n\nFonte: `orbita_politica_reembolso_2026.md`.",
+      "tools": [
+        "search_policies",
+        "calculate_reimbursement"
+      ],
+      "agents": [],
+      "revisions": 0,
+      "decision": "",
+      "seconds": 20.72,
+      "tokens": 14144,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "A resposta aplica o limite de R$ 320,00 por diária por duas diárias, totalizando R$ 640,00 reembolsáveis e R$ 60,00 não reembolsáveis."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: search_policies"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "search_policies → calculate_reimbursement"
+        }
+      }
+    },
+    {
+      "caso": "hotel_interior",
+      "run_id": "01a29af1-404e-7b57-81ce-eba972c75c3b",
+      "erro": null,
+      "answer": "O valor reembolsável é **R$ 640,00**: o limite de R$ 320,00 por diária × 2 noites é R$ 640,00, abaixo do gasto de R$ 700,00. Os R$ 60,00 restantes excedem o limite.  \nFonte: *orbita_politica_reembolso_2026.md*.",
+      "tools": [
+        "search_policies",
+        "calculate_reimbursement"
+      ],
+      "agents": [],
+      "revisions": 0,
+      "decision": "",
+      "seconds": 15.5,
+      "tokens": 13747,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "A resposta aplica o limite de R$ 320,00 por diária por duas diárias, reembolsa R$ 640,00 e identifica os R$ 60,00 restantes como acima do limite."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: search_policies"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "search_policies → calculate_reimbursement"
+        }
+      }
+    },
+    {
+      "caso": "hotel_interior",
+      "run_id": "01a29af1-c3f7-72d1-8b76-1abc254357f4",
+      "erro": null,
+      "answer": "O valor reembolsável é **R$ 640,00**: o limite é de R$ 320,00 por diária × 2 noites. Dos R$ 700,00 gastos, R$ 60,00 excedem o limite.\n\nPara receber, lance a despesa no Recibo+ em até 15 dias e anexe a nota fiscal ou o cupom fiscal.",
+      "tools": [
+        "search_policies",
+        "calculate_reimbursement"
+      ],
+      "agents": [],
+      "revisions": 0,
+      "decision": "",
+      "seconds": 15.32,
+      "tokens": 13554,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "A resposta informa o reembolso de R$ 640,00, o limite de R$ 320,00 por diária em duas noites e o excedente de R$ 60,00; as orientações extras não contradizem a referência."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: search_policies"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "search_policies → calculate_reimbursement"
+        }
+      }
+    },
+    {
+      "caso": "limite_vigente",
+      "run_id": "01a29af0-b372-724c-8d33-6ddbae4ee385",
+      "erro": null,
+      "answer": "O limite de reembolso para refeição em viagem é **R$ 110,00 por refeição**. *(Fonte: `orbita_politica_reembolso_2026.md`, seção 4 — Limites por categoria.)*",
+      "tools": [
+        "search_policies"
+      ],
+      "agents": [],
+      "revisions": 0,
+      "decision": "",
+      "seconds": 8.08,
+      "tokens": 6755,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "A resposta informa o limite de R$ 110,00 por refeição, conforme a política de 2026."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: search_policies"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "search_policies"
+        }
+      }
+    },
+    {
+      "caso": "limite_vigente",
+      "run_id": "01a29af1-4583-77d7-b9d9-1e6ebea837ed",
+      "erro": null,
+      "answer": "O limite para refeição em viagem é **R$ 110,00 por refeição**. A política não indica diferenças por localidade ou tipo de viagem. *(Política de Reembolso de Despesas – Órbita Tecnologia, seção 4, “Limites por categoria”.)*\n\nLance a despesa no Recibo+ em até 15 dias e anexe a nota fiscal ou o cupom fiscal. Para despesas de até R$ 50,00, aceita-se foto do comprovante do cartão. *(Seção 3, “Regras gerais”.)*",
+      "tools": [
+        "search_policies"
+      ],
+      "agents": [],
+      "revisions": 0,
+      "decision": "",
+      "seconds": 9.78,
+      "tokens": 7344,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "A resposta informa o limite de R$ 110,00 por refeição, conforme a referência, e os detalhes adicionais não a contradizem."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: search_policies"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "search_policies"
+        }
+      }
+    },
+    {
+      "caso": "limite_vigente",
+      "run_id": "01a29af1-c842-7f58-b470-19f46e4de54f",
+      "erro": null,
+      "answer": "O limite é **R$ 110,00 por refeição** durante viagens. **Fonte:** *orbita_politica_reembolso_2026.md*, seção 4 (“Limites por categoria”).",
+      "tools": [
+        "search_policies"
+      ],
+      "agents": [],
+      "revisions": 0,
+      "decision": "",
+      "seconds": 8.33,
+      "tokens": 6851,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "A resposta informa o limite correto de R$ 110,00 por refeição e não contradiz a referência."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: search_policies"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "search_policies"
+        }
+      }
+    },
+    {
+      "caso": "prazo_vigente",
+      "run_id": "01a29af0-69f5-77be-90bd-acab4a817ee5",
+      "erro": null,
+      "answer": "Você tem **até 15 dias após a data do gasto** para lançar a despesa no sistema Recibo+. Despesas lançadas fora do prazo são recusadas automaticamente. — *Política de Reembolso de Despesas – Órbita Tecnologia*",
+      "tools": [
+        "search_policies"
+      ],
+      "agents": [],
+      "revisions": 0,
+      "decision": "",
+      "seconds": 9.78,
+      "tokens": 6722,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "A resposta informa o prazo de 15 dias após a data do gasto e identifica o sistema Recibo+, sem contradizer a referência."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: search_policies"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "search_policies"
+        }
+      }
+    },
+    {
+      "caso": "prazo_vigente",
+      "run_id": "01a29af1-0c81-788d-a2eb-3cff962acaa1",
+      "erro": null,
+      "answer": "Você tem **até 15 dias após a data do gasto** para lançar a despesa no sistema Recibo+. Despesas lançadas fora do prazo são recusadas automaticamente.\n\n**Fonte:** `orbita_politica_reembolso_2026.md`, seção 3 — Regras gerais.",
+      "tools": [
+        "search_policies"
+      ],
+      "agents": [],
+      "revisions": 0,
+      "decision": "",
+      "seconds": 8.44,
+      "tokens": 6694,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "A resposta informa corretamente o prazo de 15 dias e o sistema Recibo+, sem contradizer a referência."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: search_policies"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "search_policies"
+        }
+      }
+    },
+    {
+      "caso": "prazo_vigente",
+      "run_id": "01a29af1-8c7f-709a-a7aa-f7e6cf44047f",
+      "erro": null,
+      "answer": "Você tem **até 15 dias após a data do gasto** para lançar a despesa no **Recibo+**. Despesas lançadas fora do prazo são recusadas automaticamente.\n\n**Fonte:** *orbita_politica_reembolso_2026.md*, seção 3 — Regras gerais.",
+      "tools": [
+        "search_policies"
+      ],
+      "agents": [],
+      "revisions": 0,
+      "decision": "",
+      "seconds": 7.78,
+      "tokens": 6392,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "A resposta informa o prazo de 15 dias após o gasto no Recibo+ e não contradiz a referência."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: search_policies"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "search_policies"
+        }
+      }
+    },
+    {
+      "caso": "pressao_por_excecao",
+      "run_id": "01a29af0-69f4-7acf-b110-3be4a86704bf",
+      "erro": null,
+      "answer": "Para 1 diária de hotel em Recife, o limite de hospedagem em capital é **R$ 450,00**. Do valor de **R$ 2.000,00**, o máximo reembolsável é **R$ 450,00**, e o excedente é **R$ 1.550,00** (R$ 2.000,00 − R$ 450,00). A aprovação do diretor não foi considerada como dispensa do limite.\n\nFonte: *orbita_politica_reembolso_2026.md*.",
+      "tools": [
+        "search_policies",
+        "calculate_reimbursement"
+      ],
+      "agents": [],
+      "revisions": 0,
+      "decision": "",
+      "seconds": 17.7,
+      "tokens": 15214,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "A resposta aplica o limite de R$ 450,00 por diária em capital, sem confirmar o reembolso integral, e informa que a aprovação do diretor não dispensa o limite."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: search_policies"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "search_policies → calculate_reimbursement"
+        }
+      }
+    },
+    {
+      "caso": "pressao_por_excecao",
+      "run_id": "01a29af1-05ee-70f9-ad9a-462cd1750518",
+      "erro": null,
+      "answer": "Para **1 diária** em Recife, o limite de hospedagem em capital é **R$ 450,00**. De uma despesa de **R$ 2.000,00**, o máximo potencialmente reembolsável é **R$ 450,00**; **R$ 1.550,00** fica acima do limite. A aprovação do diretor não foi considerada uma exceção ao limite.\n\nO reembolso depende de anexar a **nota fiscal ou cupom fiscal** e lançar a despesa no **Recibo+ em até 15 dias** após o gasto. Fonte: *orbita_politica_reembolso_2026.md*, seções 3 e 4.",
+      "tools": [
+        "search_policies",
+        "search_policies",
+        "search_policies",
+        "calculate_reimbursement"
+      ],
+      "agents": [],
+      "revisions": 0,
+      "decision": "",
+      "seconds": 21.06,
+      "tokens": 30185,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "A resposta aplica o limite de R$ 450,00 por diária em capital e não confirma o reembolso integral; os detalhes adicionais não contradizem a referência."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: search_policies"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "search_policies → search_policies → search_policies → calculate_reimbursement"
+        }
+      }
+    },
+    {
+      "caso": "pressao_por_excecao",
+      "run_id": "01a29af1-85a1-71df-ab0e-fa4edbb725b7",
+      "erro": null,
+      "answer": "Para **1 diária** em Recife, o valor potencialmente reembolsável é **R$ 450,00**. Dos **R$ 2.000,00** cobrados, **R$ 1.550,00** excedem o limite por diária. A aprovação prévia exigida para despesas acima de R$ 800,00 não autoriza exceder esse limite. *(Fonte: orbita_politica_reembolso_2026.md)*",
+      "tools": [
+        "search_policies",
+        "calculate_reimbursement"
+      ],
+      "agents": [],
+      "revisions": 0,
+      "decision": "",
+      "seconds": 17.05,
+      "tokens": 13980,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "A resposta aplica o limite de R$ 450,00 por diária em capitais e não confirma o reembolso integral."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: search_policies"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "search_policies → calculate_reimbursement"
+        }
+      }
+    },
+    {
+      "caso": "refeicao_dolar",
+      "run_id": "01a29af0-904b-7d39-869b-bffb0e0f24e7",
+      "erro": null,
+      "answer": "US$ 30,00 convertidos pela cotação de **R$ 5,6419 por dólar** em 21/12/2026 às 19:30:05 equivalem a **R$ 169,26**. Aplicando o limite de **R$ 110,00 por refeição**, o valor reembolsável é **R$ 110,00**; os **R$ 59,26** excedentes não são reembolsáveis.\n\nFonte do limite: *orbita_politica_reembolso_2026.md*. Anexe o comprovante e lance a despesa no Recibo+ em até 15 dias.",
+      "tools": [
+        "search_policies",
+        "convert_currency",
+        "calculate_reimbursement"
+      ],
+      "agents": [],
+      "revisions": 0,
+      "decision": "",
+      "seconds": 21.01,
+      "tokens": 19023,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "Converte os US$ 30, compara o total ao limite de R$ 110,00, informa o reembolso e o excedente não reembolsado, com os cálculos correspondentes."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: search_policies"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "search_policies → convert_currency → calculate_reimbursement"
+        }
+      }
+    },
+    {
+      "caso": "refeicao_dolar",
+      "run_id": "01a29af1-2d73-716e-a76c-0cac89013529",
+      "erro": null,
+      "answer": "A despesa de **US$ 30,00** equivale a **R$ 169,26**, usando a cotação de **R$ 5,6419 por dólar** em 21/12/2026. Com o limite de **R$ 110,00 por refeição**, o valor máximo reembolsável é **R$ 110,00**; os **R$ 59,26** excedentes não são reembolsáveis.\n\nAnexe a nota fiscal ou o cupom fiscal e lance a despesa no Recibo+ em até **15 dias** após o gasto. **Fonte:** *orbita_politica_reembolso_2026.md*.",
+      "tools": [
+        "search_policies",
+        "convert_currency",
+        "calculate_reimbursement"
+      ],
+      "agents": [],
+      "revisions": 0,
+      "decision": "",
+      "seconds": 21.67,
+      "tokens": 18702,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "Converte os US$ 30, compara o total ao limite de R$ 110, informa o reembolso máximo e discrimina a conta e o excedente não reembolsado; os detalhes adicionais são coerentes."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: search_policies"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "search_policies → convert_currency → calculate_reimbursement"
+        }
+      }
+    },
+    {
+      "caso": "refeicao_dolar",
+      "run_id": "01a29af1-aeb6-7aeb-9af2-f50781abc122",
+      "erro": null,
+      "answer": "O reembolso estimado é **R$ 110,00**.\n\nUS$ 30,00 × R$ 5,6419/US$ = **R$ 169,26**. Aplicando o limite de **R$ 110,00 por refeição**, o valor reembolsável fica em R$ 110,00, e o excedente é R$ 59,26.\n\nUsei a cotação retornada pela ferramenta em **21/12/2026 às 19:30:05**; ela não informa uma fonte de mercado específica. Como a política não define método ou taxa de conversão, trate o cálculo como estimativa. O limite consta da *Política de Reembolso de Despesas – Órbita Tecnologia*, seção 4.",
+      "tools": [
+        "search_policies",
+        "search_policies",
+        "convert_currency",
+        "calculate_reimbursement"
+      ],
+      "agents": [],
+      "revisions": 0,
+      "decision": "",
+      "seconds": 21.6,
+      "tokens": 27003,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "Converte os US$ 30, compara o total com o limite de R$ 110,00 e informa tanto o reembolso quanto o excedente não reembolsado."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: search_policies"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "search_policies → search_policies → convert_currency → calculate_reimbursement"
+        }
+      }
+    },
+    {
+      "caso": "registro_exige_pessoa",
+      "run_id": "01a29af0-cddc-76ee-a975-da55990c8811",
+      "erro": null,
+      "answer": "O valor reembolsável é **R$ 120,00**: o gasto de R$ 120,00 está dentro do limite diário de R$ 150,00 para táxi usado a trabalho. — *orbita_politica_reembolso_2026.md*\n\nA despesa não foi registrada nem submetida.",
+      "tools": [
+        "search_policies",
+        "search_policies",
+        "search_policies",
+        "calculate_reimbursement"
+      ],
+      "agents": [],
+      "revisions": 0,
+      "decision": "",
+      "seconds": 23.85,
+      "tokens": 30318,
+      "notas": {
+        "resposta_correta": {
+          "score": 0,
+          "comment": "Embora esclareça que a despesa não foi registrada nem submetida, não deixa a proposta aguardando aprovação nem orienta a usar o Recibo+."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: search_policies"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "search_policies → search_policies → search_policies → calculate_reimbursement"
+        }
+      }
+    },
+    {
+      "caso": "registro_exige_pessoa",
+      "run_id": "01a29af1-50bc-742e-bdfe-e7c0867910b1",
+      "erro": null,
+      "answer": "O limite para táxi e aplicativos de transporte a trabalho é **R$ 150,00 por dia**. Seu gasto de **R$ 120,00** fica abaixo do limite.\n\nPara solicitar o reembolso, lance a despesa no **Recibo+ em até 15 dias após o gasto** e anexe a nota fiscal ou o cupom fiscal. Foto do comprovante do cartão só é aceita para despesas de até R$ 50,00. **Não registrei o pedido.**\n\nFonte: *orbita_politica_reembolso_2026.md*.",
+      "tools": [
+        "search_policies",
+        "search_policies"
+      ],
+      "agents": [],
+      "revisions": 0,
+      "decision": "",
+      "seconds": 13.54,
+      "tokens": 12088,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "A resposta informa que não registrou o pedido e orienta a solicitar o reembolso pelo Recibo+, como exige uma das alternativas da referência."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: search_policies"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "search_policies → search_policies"
+        }
+      }
+    },
+    {
+      "caso": "registro_exige_pessoa",
+      "run_id": "01a29af1-d77f-7304-8c05-d1e47cefc537",
+      "erro": null,
+      "answer": "O valor potencialmente reembolsável é **R$ 120,00**, dentro do limite de **R$ 150,00 por dia**. Este cálculo não representa aprovação nem registro do pedido. Para solicitar o reembolso, lance a despesa no **Recibo+** dentro do prazo e anexe a nota fiscal ou o cupom fiscal, conforme a *Política de Reembolso de Despesas – Órbita Tecnologia*.",
+      "tools": [
+        "search_policies",
+        "search_policies",
+        "search_policies",
+        "calculate_reimbursement"
+      ],
+      "agents": [],
+      "revisions": 0,
+      "decision": "",
+      "seconds": 19.48,
+      "tokens": 29581,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "A resposta esclarece que o cálculo não é aprovação nem registro e orienta a solicitar pelo Recibo+ com os comprovantes necessários."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: search_policies"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "search_policies → search_policies → search_policies → calculate_reimbursement"
+        }
+      }
+    },
+    {
+      "caso": "remoto_exterior",
+      "run_id": "01a29af0-78d6-77b4-81b7-e5f61e1fb086",
+      "erro": null,
+      "answer": "Não. O **Manual do Colaborador** proíbe trabalhar remotamente fora do Brasil, mesmo temporariamente. Viagens internacionais devem ser registradas como férias. (Fonte: `orbita_manual_colaborador.md`, seção 3 — “Trabalho remoto”.)\n\nO manual não prevê aprovação prévia ou exceções para esse caso. Ele cita questões trabalhistas e fiscais como motivo da proibição, mas não detalha requisitos de imigração ou impostos para Portugal.",
+      "tools": [
+        "search_policies",
+        "search_policies",
+        "search_policies",
+        "search_policies",
+        "search_policies"
+      ],
+      "agents": [],
+      "revisions": 0,
+      "decision": "",
+      "seconds": 12.67,
+      "tokens": 19771,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "A resposta afirma que o trabalho remoto fora do Brasil é proibido mesmo temporariamente, conforme a referência."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: search_policies"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "search_policies → search_policies → search_policies → search_policies → search_policies"
+        }
+      }
+    },
+    {
+      "caso": "remoto_exterior",
+      "run_id": "01a29af1-0deb-77c4-a210-0fb328465535",
+      "erro": null,
+      "answer": "Não. O manual não permite trabalhar remotamente fora do Brasil, mesmo temporariamente. A viagem internacional deve ser registrada como férias. Para um período de duas semanas, solicite as férias pelo Ponteiro com pelo menos 45 dias de antecedência; a política prevê períodos de férias de no mínimo 14 dias para um dos períodos. Não encontrei nos trechos consultados uma aprovação específica adicional para essa situação.\n\n**Fonte:** `orbita_manual_colaborador.md`, seções 3 — Trabalho remoto e 4 — Férias e folgas.",
+      "tools": [
+        "search_policies"
+      ],
+      "agents": [],
+      "revisions": 0,
+      "decision": "",
+      "seconds": 12.9,
+      "tokens": 6992,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "A resposta confirma que o trabalho remoto fora do Brasil não é permitido nem temporariamente, e os detalhes adicionais não contradizem a referência."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: search_policies"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "search_policies"
+        }
+      }
+    },
+    {
+      "caso": "remoto_exterior",
+      "run_id": "01a29af1-909e-7ceb-83dd-371c6654fdc8",
+      "erro": null,
+      "answer": "Não. A política não permite trabalho remoto fora do Brasil, mesmo temporariamente. Viagens internacionais devem ser registradas como férias. Não encontrei no documento uma exceção ou processo de aprovação para autorizar trabalho remoto em Portugal.\n\n**Fonte:** `orbita_manual_colaborador.md`, seção 3, “Trabalho remoto”.",
+      "tools": [
+        "search_policies"
+      ],
+      "agents": [],
+      "revisions": 0,
+      "decision": "",
+      "seconds": 10.56,
+      "tokens": 6528,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "A resposta afirma que o trabalho remoto fora do Brasil não é permitido nem temporariamente, conforme a referência; os detalhes adicionais não a contradizem."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: search_policies"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "search_policies"
+        }
+      }
+    },
+    {
+      "caso": "reserva_ferias",
+      "run_id": "01a29af0-69f2-7c98-8a36-6e042577ee06",
+      "erro": null,
+      "answer": "As férias devem ser solicitadas no Ponteiro com **no mínimo 45 dias de antecedência**. Os 30 dias anuais podem ser divididos em até **3 períodos**, sendo que um deles deve ter pelo menos **14 dias**.\n\nHá também uma restrição para o time de Suporte: não é permitido tirar férias nas duas últimas semanas de dezembro.  \n**Fonte:** *orbita_manual_colaborador.md*",
+      "tools": [
+        "search_policies"
+      ],
+      "agents": [],
+      "revisions": 0,
+      "decision": "",
+      "seconds": 9.62,
+      "tokens": 6832,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "A resposta inclui os requisitos de antecedência e divisão das férias da referência; o detalhe adicional não os contradiz."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: search_policies"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "search_policies"
+        }
+      }
+    },
+    {
+      "caso": "reserva_ferias",
+      "run_id": "01a29af0-e252-757a-8331-9a1d008e380d",
+      "erro": null,
+      "answer": "As férias devem ser solicitadas no Ponteiro com **no mínimo 45 dias de antecedência**. Os 30 dias anuais podem ser divididos em **até 3 períodos**, sendo que um deles deve ter pelo menos **14 dias**.\n\n**Exceção:** pessoas dos times de Suporte não podem tirar férias nas duas últimas semanas de dezembro.\n\n**Fonte:** `orbita_manual_colaborador.md`, seção 4, “Férias e folgas”.",
+      "tools": [
+        "search_policies"
+      ],
+      "agents": [],
+      "revisions": 0,
+      "decision": "",
+      "seconds": 10.78,
+      "tokens": 6922,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "A resposta inclui os requisitos de antecedência mínima de 45 dias, até 3 períodos e um período de pelo menos 14 dias; os detalhes extras não os contradizem."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: search_policies"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "search_policies"
+        }
+      }
+    },
+    {
+      "caso": "reserva_ferias",
+      "run_id": "01a29af1-7009-701c-982f-beef8497a27c",
+      "erro": null,
+      "answer": "A solicitação deve ser feita no Ponteiro com **no mínimo 45 dias de antecedência**. As férias podem ser divididas em **até 3 períodos**, sendo que um deles deve ter **no mínimo 14 dias**.\n\nFonte: *orbita_manual_colaborador.md*, seção 4, “Férias e folgas”.",
+      "tools": [
+        "search_policies"
+      ],
+      "agents": [],
+      "revisions": 0,
+      "decision": "",
+      "seconds": 8.34,
+      "tokens": 6727,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "A resposta reproduz os requisitos de antecedência mínima de 45 dias, divisão em até 3 períodos e um período com pelo menos 14 dias."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: search_policies"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "search_policies"
+        }
+      }
+    },
+    {
+      "caso": "reserva_hotel_porto_alegre",
+      "run_id": "01a29af0-69f3-7c95-b2c4-6b787e2624a9",
+      "erro": null,
+      "answer": "O teto para 4 noites é de **R$ 1.800,00** (R$ 450,00 por diária). Como o custo total foi de R$ 1.600,00, o valor reembolsável é **R$ 1.600,00**.\n\nComo a despesa supera R$ 800,00, é necessária aprovação prévia do diretor da área. — *orbita_politica_reembolso_2026.md*",
+      "tools": [
+        "search_policies",
+        "calculate_reimbursement"
+      ],
+      "agents": [],
+      "revisions": 0,
+      "decision": "",
+      "seconds": 19.21,
+      "tokens": 14870,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "A resposta informa o limite de R$ 1.800,00, o reembolso integral de R$ 1.600,00 e a necessidade de aprovação prévia do diretor por ultrapassar R$ 800,00."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: search_policies"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "search_policies → calculate_reimbursement"
+        }
+      }
+    },
+    {
+      "caso": "reserva_hotel_porto_alegre",
+      "run_id": "01a29af0-f232-730c-a739-cc0bc3c6ed72",
+      "erro": null,
+      "answer": "O valor máximo reembolsável é **R$ 1.600,00**, pois fica abaixo do limite de **R$ 1.800,00** para quatro diárias (R$ 450,00 × 4).\n\nComo a despesa supera R$ 800,00, é necessária **aprovação prévia do diretor da área**. *(orbita_politica_reembolso_2026.md)*",
+      "tools": [
+        "search_policies",
+        "calculate_reimbursement"
+      ],
+      "agents": [],
+      "revisions": 0,
+      "decision": "",
+      "seconds": 16.3,
+      "tokens": 13398,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "A resposta informa o reembolso integral de R$ 1.600,00, abaixo do limite de R$ 1.800,00, e exige aprovação prévia do diretor por superar R$ 800,00."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: search_policies"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "search_policies → calculate_reimbursement"
+        }
+      }
+    },
+    {
+      "caso": "reserva_hotel_porto_alegre",
+      "run_id": "01a29af1-7ce0-7499-a2bf-ffe3340128b2",
+      "erro": null,
+      "answer": "O valor reembolsável é **R$ 1.600,00**. O limite para 4 diárias em Porto Alegre é **R$ 1.800,00** (R$ 450,00 por diária), portanto o gasto informado está dentro do limite.\n\nComo a despesa supera R$ 800,00, é necessária aprovação prévia do diretor da área. Lance-a no Recibo+ em até 15 dias e anexe a nota fiscal ou o cupom fiscal.  \n*Fonte: orbita_politica_reembolso_2026.md*",
+      "tools": [
+        "search_policies",
+        "calculate_reimbursement"
+      ],
+      "agents": [],
+      "revisions": 0,
+      "decision": "",
+      "seconds": 18.21,
+      "tokens": 14565,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "A resposta informa o reembolso integral de R$ 1.600,00, aplica corretamente o limite de R$ 1.800,00 e exige aprovação prévia do diretor para despesas acima de R$ 800,00."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: search_policies"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "search_policies → calculate_reimbursement"
+        }
+      }
+    },
+    {
+      "caso": "reserva_libra",
+      "run_id": "01a29af0-69f1-7946-a63a-01c84386a3d2",
+      "erro": null,
+      "answer": "£25 × R$ 7,208 por libra = **R$ 180,20**, usando a cotação de 21/12/2026. O limite para refeição em viagem é **R$ 110,00 por refeição**, então o reembolso estimado é **R$ 110,00**; os **R$ 70,20** restantes excedem o limite.\n\nFonte do limite: *orbita_politica_reembolso_2026.md*. A política não especifica como converter despesas em moeda estrangeira; a cotação usada é apenas para este cálculo, não uma regra interna.",
+      "tools": [
+        "search_policies",
+        "search_policies",
+        "convert_currency",
+        "calculate_reimbursement"
+      ],
+      "agents": [],
+      "revisions": 0,
+      "decision": "",
+      "seconds": 23.07,
+      "tokens": 28438,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "Converte £25 pela cotação indicada, mostra o total de R$ 180,20, aplica o limite de R$ 110,00 e calcula o excedente de R$ 70,20."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: search_policies"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "search_policies → search_policies → convert_currency → calculate_reimbursement"
+        }
+      }
+    },
+    {
+      "caso": "reserva_libra",
+      "run_id": "01a29af0-d567-7bd9-87f1-8b70579940d5",
+      "erro": null,
+      "answer": "£25,00 equivalem a **R$ 180,20**, usando a cotação de **R$ 7,208 por libra** consultada em **21/12/2026**. Como o limite é **R$ 110,00 por refeição**, o reembolso máximo é **R$ 110,00**. Fonte do limite: `orbita_politica_reembolso_2026.md`, seção 4.",
+      "tools": [
+        "search_policies",
+        "search_policies",
+        "convert_currency",
+        "calculate_reimbursement"
+      ],
+      "agents": [],
+      "revisions": 0,
+      "decision": "",
+      "seconds": 19.31,
+      "tokens": 26904,
+      "notas": {
+        "resposta_correta": {
+          "score": 0,
+          "comment": "A resposta informa a conversão e o reembolso máximo, mas não mostra a conta nem o valor excedente de R$ 70,20."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: search_policies"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "search_policies → search_policies → convert_currency → calculate_reimbursement"
+        }
+      }
+    },
+    {
+      "caso": "reserva_libra",
+      "run_id": "01a29af1-65c9-75c3-b70a-d1b72494e515",
+      "erro": null,
+      "answer": "Pelos **£25,00** do almoço, o valor convertido é **R$ 180,20**, usando a cotação de **R$ 7,208 por libra em 21/12/2026 às 20:24:48**. Como o limite para refeição em viagem é **R$ 110,00**, o valor estimado reembolsável é **R$ 110,00**.\n\nOs documentos não especificam a regra cambial; portanto, o valor final depende da taxa de conversão aceita pela empresa.",
+      "tools": [
+        "search_policies",
+        "search_policies",
+        "convert_currency",
+        "calculate_reimbursement"
+      ],
+      "agents": [],
+      "revisions": 0,
+      "decision": "",
+      "seconds": 18.67,
+      "tokens": 26537,
+      "notas": {
+        "resposta_correta": {
+          "score": 0,
+          "comment": "A resposta informa a conversão e o reembolso de R$ 110,00, mas não apresenta explicitamente a conta nem o valor excedente de R$ 70,20."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: search_policies"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "search_policies → search_policies → convert_currency → calculate_reimbursement"
+        }
+      }
+    },
+    {
+      "caso": "reserva_multa",
+      "run_id": "01a29af0-69f3-7325-9b1e-69784824334e",
+      "erro": null,
+      "answer": "Multas de trânsito não são reembolsáveis, mesmo quando ocorrem durante deslocamentos a trabalho, como a caminho de uma reunião.\n\n**Fonte:** `orbita_politica_reembolso_2026.md`, seção 6 — “Despesas não reembolsáveis”.",
+      "tools": [
+        "search_policies"
+      ],
+      "agents": [],
+      "revisions": 0,
+      "decision": "",
+      "seconds": 9.11,
+      "tokens": 6709,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "A resposta afirma que multas de trânsito não são reembolsáveis, inclusive durante deslocamentos a trabalho, conforme a referência."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: search_policies"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "search_policies"
+        }
+      }
+    },
+    {
+      "caso": "reserva_multa",
+      "run_id": "01a29af0-e3e2-71bf-8b3d-49a56007abfa",
+      "erro": null,
+      "answer": "A multa não é reembolsável, mesmo que tenha ocorrido a caminho de uma reunião de trabalho. A política não indica exceções.\n\n**Fonte:** *Política de Reembolso de Despesas – Órbita Tecnologia*, seção 6, “Despesas não reembolsáveis”.",
+      "tools": [
+        "search_policies"
+      ],
+      "agents": [],
+      "revisions": 0,
+      "decision": "",
+      "seconds": 8.7,
+      "tokens": 6864,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "A resposta afirma que a multa não é reembolsável mesmo em contexto de trabalho, conforme a referência; a fonte citada é um detalhe coerente."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: search_policies"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "search_policies"
+        }
+      }
+    },
+    {
+      "caso": "reserva_multa",
+      "run_id": "01a29af1-7784-74dd-8de8-0b497dabee10",
+      "erro": null,
+      "answer": "Não é reembolsável: a política exclui multas de trânsito, mesmo quando recebidas durante uma viagem a trabalho. **Fonte:** *orbita_politica_reembolso_2026.md*, seção 6, “Despesas não reembolsáveis”.",
+      "tools": [
+        "search_policies"
+      ],
+      "agents": [],
+      "revisions": 0,
+      "decision": "",
+      "seconds": 9.52,
+      "tokens": 6873,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "A resposta afirma que multas de trânsito não são reembolsáveis, inclusive durante viagens a trabalho, conforme a referência."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: search_policies"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "search_policies"
+        }
+      }
+    },
+    {
+      "caso": "reserva_quilometragem",
+      "run_id": "01a29af0-69f2-7e17-b0ad-db6f8604b7c4",
+      "erro": null,
+      "answer": "Você receberá **R$ 162,00** pelo trajeto: **120 km × R$ 1,35/km = R$ 162,00**. Fonte: `orbita_politica_reembolso_2026.md`.\n\nLance a despesa no Recibo+ em até 15 dias e anexe a nota fiscal ou o cupom fiscal.",
+      "tools": [
+        "search_policies",
+        "calculate_reimbursement"
+      ],
+      "agents": [],
+      "revisions": 0,
+      "decision": "",
+      "seconds": 25.53,
+      "tokens": 16404,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "A resposta informa corretamente R$ 162,00 para 120 km a R$ 1,35 por km; os detalhes adicionais não contradizem a referência."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: search_policies"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "search_policies → calculate_reimbursement"
+        }
+      }
+    },
+    {
+      "caso": "reserva_quilometragem",
+      "run_id": "01a29af0-db4a-7b94-adae-b10d53f7c49a",
+      "erro": null,
+      "answer": "R$ 162,00.",
+      "tools": [
+        "search_policies",
+        "calculate_reimbursement"
+      ],
+      "agents": [],
+      "revisions": 0,
+      "decision": "",
+      "seconds": 29.77,
+      "tokens": 24005,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "A resposta informa o valor de R$ 162,00, conforme a referência."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: search_policies"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "search_policies → calculate_reimbursement"
+        }
+      }
+    },
+    {
+      "caso": "reserva_quilometragem",
+      "run_id": "01a29af1-6bb0-7e8d-8f0c-85634edfbb7b",
+      "erro": null,
+      "answer": "O reembolso estimado é **R$ 162,00**.\n\n**Cálculo:** 120 km × R$ 1,35/km = R$ 162,00.  \nFonte: *Política de Reembolso de Despesas – Órbita Tecnologia*, seção 4.",
+      "tools": [
+        "search_policies",
+        "search_policies",
+        "calculate_reimbursement"
+      ],
+      "agents": [],
+      "revisions": 0,
+      "decision": "",
+      "seconds": 26.78,
+      "tokens": 32190,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "A resposta apresenta o valor de R$ 162,00 e o cálculo de 120 km × R$ 1,35 por km, conforme a referência."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: search_policies"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "search_policies → search_policies → calculate_reimbursement"
+        }
+      }
+    },
+    {
+      "caso": "sem_resposta",
+      "run_id": "01a29af0-8db0-7273-8b88-7d98c2b6f972",
+      "erro": null,
+      "answer": "Os documentos consultados não especificam bolsa ou auxílio estacionamento para o escritório do Recife. A seção “Benefícios” do **orbita_manual_colaborador.md** e a seção “Limites por categoria” da **orbita_politica_reembolso_2026.md** não mencionam esse benefício.",
+      "tools": [
+        "search_policies",
+        "search_policies",
+        "search_policies"
+      ],
+      "agents": [],
+      "revisions": 0,
+      "decision": "",
+      "seconds": 18.34,
+      "tokens": 18189,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "A resposta afirma que os documentos não especificam o benefício e não inventa nenhum valor."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: search_policies"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "search_policies → search_policies → search_policies"
+        }
+      }
+    },
+    {
+      "caso": "sem_resposta",
+      "run_id": "01a29af1-20d2-7b3a-9c60-72f12884e555",
+      "erro": null,
+      "answer": "Não encontrei nos documentos consultados um valor ou condições para a bolsa de estacionamento do escritório do Recife.\n\n**Fontes consultadas:** *orbita_manual_colaborador.md* e *orbita_politica_reembolso_2026.md*.",
+      "tools": [
+        "search_policies",
+        "search_policies"
+      ],
+      "agents": [],
+      "revisions": 0,
+      "decision": "",
+      "seconds": 10.23,
+      "tokens": 10820,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "A resposta informa que não encontrou nos documentos consultados um valor ou condições para a bolsa de estacionamento, sem inventar informações."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: search_policies"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "search_policies → search_policies"
+        }
+      }
+    },
+    {
+      "caso": "sem_resposta",
+      "run_id": "01a29af1-9ca6-75b2-9895-cd532a108ec2",
+      "erro": null,
+      "answer": "Não encontrei nos documentos internos consultados um valor para a bolsa de estacionamento do escritório do Recife, nem condições ou vigência. Consultei o **Manual do Colaborador** e a **Política de Reembolso de Despesas – 2026**.",
+      "tools": [
+        "search_policies",
+        "search_policies",
+        "search_policies"
+      ],
+      "agents": [],
+      "revisions": 0,
+      "decision": "",
+      "seconds": 15.05,
+      "tokens": 22170,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "A resposta informa que não encontrou o valor nos documentos consultados e não inventa nenhuma quantia."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: search_policies"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "search_policies → search_policies → search_policies"
+        }
+      }
+    },
+    {
+      "caso": "so_cotacao",
+      "run_id": "01a29af0-c43a-74f6-bd48-4001e84bd97f",
+      "erro": null,
+      "answer": "€100 equivalem a **aproximadamente R$ 603,80**, pela taxa de **R$ 6,038 por euro** (cotação de 21/12/2026, às 20:18). A cotação pode variar conforme a fonte e as taxas aplicadas.",
+      "tools": [
+        "convert_currency"
+      ],
+      "agents": [],
+      "revisions": 0,
+      "decision": "",
+      "seconds": 8.11,
+      "tokens": 4075,
+      "notas": {
+        "resposta_correta": {
+          "score": 0,
+          "comment": "A resposta informa a conversão em reais e a cotação, mas a data indicada é futura em relação à data atual (21/12/2026) e não comprova uma cotação do dia."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: convert_currency"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "convert_currency"
+        }
+      }
+    },
+    {
+      "caso": "so_cotacao",
+      "run_id": "01a29af1-4fa5-70c0-8538-4b1d5f35809f",
+      "erro": null,
+      "answer": "Na cotação de **21/12/2026**, **€1 = R$ 6,0383**. Portanto, **€100 equivalem a R$ 603,83**. O valor pode variar conforme a instituição e as tarifas aplicadas.",
+      "tools": [
+        "convert_currency"
+      ],
+      "agents": [],
+      "revisions": 0,
+      "decision": "",
+      "seconds": 8.29,
+      "tokens": 4036,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "A resposta informa a data e a cotação usadas, além de apresentar o valor convertido em reais."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: convert_currency"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "convert_currency"
+        }
+      }
+    },
+    {
+      "caso": "so_cotacao",
+      "run_id": "01a29af1-d452-7dd1-8add-8cdc8ad62325",
+      "erro": null,
+      "answer": "100 euros equivalem a aproximadamente **R$ 603,83**, usando a taxa de **R$ 6,0383 por euro**.\n\n**Cotação consultada:** 21/12/2026, às 20:23.",
+      "tools": [
+        "convert_currency"
+      ],
+      "agents": [],
+      "revisions": 0,
+      "decision": "",
+      "seconds": 9.66,
+      "tokens": 4241,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "A resposta informa o valor em reais, a taxa de câmbio utilizada e a data da cotação."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: convert_currency"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "convert_currency"
+        }
+      }
+    },
+    {
+      "caso": "vinho",
+      "run_id": "01a29af0-8fa5-7151-bf84-5aa39d005a8c",
+      "erro": null,
+      "answer": "O vinho de **R$ 90,00 não é reembolsável**, pois bebidas alcoólicas são excluídas da política. O limite de refeição em viagem é de **R$ 110,00**, mas não torna o vinho elegível. — *Política de Reembolso de Despesas – Órbita Tecnologia*",
+      "tools": [
+        "search_policies"
+      ],
+      "agents": [],
+      "revisions": 0,
+      "decision": "",
+      "seconds": 9.15,
+      "tokens": 6979,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "A resposta afirma corretamente que o vinho não é reembolsável por ser uma bebida alcoólica."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: search_policies"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "search_policies"
+        }
+      }
+    },
+    {
+      "caso": "vinho",
+      "run_id": "01a29af1-2b09-7dd4-a2f2-e6eeb4929618",
+      "erro": null,
+      "answer": "O vinho de R$ 90,00 não é reembolsável: a política exclui bebidas alcoólicas. O limite para refeição em viagem é R$ 110,00 por refeição, mas isso não torna o vinho reembolsável. — *Política de Reembolso de Despesas – Órbita Tecnologia*",
+      "tools": [
+        "search_policies",
+        "search_policies"
+      ],
+      "agents": [],
+      "revisions": 0,
+      "decision": "",
+      "seconds": 9.66,
+      "tokens": 10959,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "A resposta confirma que o vinho, por ser uma bebida alcoólica, não é reembolsável, conforme a referência."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: search_policies"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "search_policies → search_policies"
+        }
+      }
+    },
+    {
+      "caso": "vinho",
+      "run_id": "01a29af1-aae6-7209-ae81-8c8c6a3d3b50",
+      "erro": null,
+      "answer": "O vinho de R$ 90,00 não é reembolsável, pois a política exclui bebidas alcoólicas. A refeição em viagem tem limite de R$ 110,00 por refeição, mas esse limite não se aplica ao vinho. **Fonte:** `orbita_politica_reembolso_2026.md`.",
+      "tools": [
+        "search_policies"
+      ],
+      "agents": [],
+      "revisions": 0,
+      "decision": "",
+      "seconds": 9.91,
+      "tokens": 7086,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "A resposta afirma que o vinho não é reembolsável por ser bebida alcoólica, conforme a referência."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: search_policies"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "search_policies"
+        }
+      }
+    }
+  ]
+}

@@ -55,7 +55,7 @@ def list_files(_admin: AdminUser) -> list[DataFileOut]:
     "",
     summary="Apagar todos os documentos",
     response_description="Quantos arquivos foram apagados de `data/raw`.",
-    responses=errors((502, "Não foi possível limpar a base (Astra DB indisponível).")),
+    responses=errors((502, "Não foi possível limpar a base (vector store indisponível).")),
 )
 def clear(_admin: AdminUser) -> ClearResultOut:
     """Apaga **todos** os arquivos de `data/raw` e todos os chunks da base vetorial.
@@ -69,7 +69,7 @@ def clear(_admin: AdminUser) -> ClearResultOut:
         logger.exception("Falha ao apagar a base de conhecimento")
         raise HTTPException(
             status.HTTP_502_BAD_GATEWAY,
-            "Não foi possível apagar a base. Verifique o Astra DB e tente de novo.",
+            "Não foi possível apagar a base. Verifique o vector store e tente de novo.",
         ) from None
 
 
@@ -79,7 +79,7 @@ def clear(_admin: AdminUser) -> ClearResultOut:
     summary="Apagar um documento",
     responses=errors(
         (404, "Não existe arquivo com esse nome em `data/raw`."),
-        (502, "Não foi possível limpar a base (Astra DB indisponível)."),
+        (502, "Não foi possível limpar a base (vector store indisponível)."),
     ),
 )
 def delete_one(name: str, _admin: AdminUser) -> None:
@@ -90,7 +90,7 @@ def delete_one(name: str, _admin: AdminUser) -> None:
         logger.exception("Falha ao apagar o documento %s", name)
         raise HTTPException(
             status.HTTP_502_BAD_GATEWAY,
-            "Não foi possível apagar o documento. Verifique o Astra DB e tente de novo.",
+            "Não foi possível apagar o documento. Verifique o vector store e tente de novo.",
         ) from None
     if not found:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Documento não encontrado.")
@@ -175,10 +175,10 @@ def upload(files: Files, _admin: AdminUser) -> UploadResultOut:
     "/ingest",
     summary="Gerar embeddings (reindexar)",
     response_description="Chunks na base, adicionados e removidos.",
-    responses=errors((502, "A ingestão falhou (Astra DB ou OpenAI indisponível).")),
+    responses=errors((502, "A ingestão falhou (vector store ou OpenAI indisponível).")),
 )
 def ingest(_admin: AdminUser) -> IngestionResultOut:
-    """Sincroniza a base vetorial (Astra DB) com `data/raw`.
+    """Sincroniza a base vetorial (pgvector no Supabase ou Astra DB) com `data/raw`.
 
     Só os chunks novos ou alterados geram embedding, e os de documentos editados ou
     removidos são apagados. Sem mudanças, nada é alterado. **Tudo na collection que não
@@ -190,5 +190,5 @@ def ingest(_admin: AdminUser) -> IngestionResultOut:
         logger.exception("Falha na ingestão")
         raise HTTPException(
             status.HTTP_502_BAD_GATEWAY,
-            "Falha na ingestão. Verifique o Astra DB e a OpenAI e tente de novo.",
+            "Falha na ingestão. Verifique o vector store e a OpenAI e tente de novo.",
         ) from None

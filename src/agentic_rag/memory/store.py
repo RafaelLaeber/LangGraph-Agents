@@ -6,7 +6,7 @@ import uuid
 from dataclasses import dataclass
 from functools import lru_cache
 
-from langgraph.store.base import Item
+from langgraph.store.base import BaseStore, Item
 from langgraph.store.sqlite import SqliteStore
 
 from agentic_rag.config import get_settings
@@ -25,6 +25,7 @@ class UserContext:
     """Contexto de execução do agente (passado em context= no invoke/stream)."""
 
     user_id: str
+    role: str = "colaborador"  # "diretor" autoriza reembolsos acima do teto
 
 
 def _namespace(user_id: str) -> tuple[str, str]:
@@ -56,7 +57,7 @@ class Memory:
     content: str
 
 
-def _all_items(store: SqliteStore, user_id: str) -> list[Item]:
+def _all_items(store: BaseStore, user_id: str) -> list[Item]:
     """Todos os fatos do usuário (o search do store pagina e tem limite padrão de 10)."""
     items: list[Item] = []
     while True:
@@ -66,7 +67,7 @@ def _all_items(store: SqliteStore, user_id: str) -> list[Item]:
             return items
 
 
-def save_user_memory(store: SqliteStore, user_id: str, content: str) -> str:
+def save_user_memory(store: BaseStore, user_id: str, content: str) -> str:
     """Grava um fato sobre o usuário e devolve o id gerado.
 
     Raises:
@@ -81,7 +82,7 @@ def save_user_memory(store: SqliteStore, user_id: str, content: str) -> str:
     return memory_id
 
 
-def load_user_memories(store: SqliteStore, user_id: str) -> list[Memory]:
+def load_user_memories(store: BaseStore, user_id: str) -> list[Memory]:
     """Lista os fatos do usuário (mais antigos primeiro), até `memory_max_items`.
 
     Com o limite aplicado na gravação, o corte só acontece em bancos antigos ou se o
@@ -104,12 +105,12 @@ def load_user_memories(store: SqliteStore, user_id: str) -> list[Memory]:
     return [Memory(id=item.key, content=item.value["content"]) for item in kept]
 
 
-def _exists(store: SqliteStore, user_id: str, memory_id: str) -> bool:
+def _exists(store: BaseStore, user_id: str, memory_id: str) -> bool:
     """Diz se o id existe no namespace do usuário (memória de outro usuário não conta)."""
     return store.get(_namespace(user_id), memory_id) is not None
 
 
-def update_user_memory(store: SqliteStore, user_id: str, memory_id: str, content: str) -> bool:
+def update_user_memory(store: BaseStore, user_id: str, memory_id: str, content: str) -> bool:
     """Substitui o conteúdo de um fato do usuário.
 
     Returns:
@@ -121,7 +122,7 @@ def update_user_memory(store: SqliteStore, user_id: str, memory_id: str, content
     return True
 
 
-def delete_all_user_memories(store: SqliteStore, user_id: str) -> int:
+def delete_all_user_memories(store: BaseStore, user_id: str) -> int:
     """Apaga todos os fatos do usuário (usado ao excluir a conta). Devolve quantos apagou."""
     items = _all_items(store, user_id)
     for item in items:
@@ -129,7 +130,7 @@ def delete_all_user_memories(store: SqliteStore, user_id: str) -> int:
     return len(items)
 
 
-def delete_user_memory(store: SqliteStore, user_id: str, memory_id: str) -> bool:
+def delete_user_memory(store: BaseStore, user_id: str, memory_id: str) -> bool:
     """Apaga um fato do usuário.
 
     Returns:

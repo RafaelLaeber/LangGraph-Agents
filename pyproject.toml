@@ -4,8 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "agentic-rag"
-version = "2.0.1"
-description = "Agente RAG com memória usando LangChain, LangSmith, OpenAI e Astra DB"
+version = "3.0.0"
+description = "Vega: sistema multiagente em LangGraph com RAG, A2A, consenso e aprovação humana"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
@@ -26,6 +26,7 @@ dependencies = [
     "argon2-cffi>=25.1.0",
     "email-validator>=2.4.0",
     "pyjwt>=2.15.1",
+    "psycopg[binary]>=3.2",
 ]
 
 
@@ -34,6 +35,10 @@ dev = [
     "ruff>=0.17",
     "mypy>=2.4",
     "types-PyYAML>=6.0",
+    "pytest>=8",
+    "langgraph-cli[inmem]>=0.4",
+    "openai-agents>=0.4",
+    "pytest-xdist>=3.9.0",
 ]
 
 
@@ -47,8 +52,14 @@ target-version = "py312"
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM"]
 
+[tool.ruff.lint.per-file-ignores]
+# Prompt é prosa: quebrar a linha mudaria o texto enviado ao modelo
+"src/agentic_rag/multiagent/prompts.py" = ["E501"]
+
 [tool.mypy]
 python_version = "3.12"
 ignore_missing_imports = true
 plugins = ["pydantic.mypy"]
 
+[tool.pytest.ini_options]
+testpaths = ["tests"]

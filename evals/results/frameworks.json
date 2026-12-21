@@ -1,0 +1,289 @@
+{
+  "execucao": "970a25bb-0b78-4eb3-8b0d-109bebad757d",
+  "resumo": {
+    "LangGraph": {
+      "acertos": "15/15",
+      "latencia_mediana_s": 7.19,
+      "tokens_medios": 3824,
+      "chamadas_llm_medias": 5.4
+    },
+    "OpenAI Agents SDK": {
+      "acertos": "15/15",
+      "latencia_mediana_s": 7.43,
+      "tokens_medios": 3212,
+      "chamadas_llm_medias": 5.4
+    }
+  },
+  "linhas": [
+    {
+      "framework": "LangGraph",
+      "caso": "limite_vigente",
+      "acerto": true,
+      "segundos": 8.53,
+      "tokens": 2886,
+      "chamadas_llm": 4,
+      "resposta": "O limite é **R$ 110,00 por refeição**. A despesa deve ser lançada no Recibo+ em até 15 dias, com o comprovante exigido pela política.\n\n**Fonte:** *orbita_politica_reembolso_2026.md*, Política de Reembolso de Despesas, seções 3 e 4."
+    },
+    {
+      "framework": "OpenAI Agents SDK",
+      "caso": "limite_vigente",
+      "acerto": true,
+      "segundos": 7.43,
+      "tokens": 2515,
+      "chamadas_llm": 4,
+      "resposta": "O limite é **R$ 110,00 por refeição**.  \n**Fonte:** *orbita_politica_reembolso_2026.md*, seção 4, “Limites por categoria”."
+    },
+    {
+      "framework": "LangGraph",
+      "caso": "refeicao_dolar",
+      "acerto": true,
+      "segundos": 15.49,
+      "tokens": 6019,
+      "chamadas_llm": 8,
+      "resposta": "Você receberá **R$ 110,00**. A refeição de trabalho em viagem tem limite de **R$ 110,00 por refeição** (fonte: `orbita_politica_reembolso_2026.md`, seção 4, “Limites por categoria”).\n\nConta: **US$ 30,00 × R$ 5,6419/US$ = R$ 169,26**; o reembolso é limitado ao menor valor entre R$ 169,26 e R$ 110,00: **R$ 110,00**."
+    },
+    {
+      "framework": "OpenAI Agents SDK",
+      "caso": "refeicao_dolar",
+      "acerto": true,
+      "segundos": 15.0,
+      "tokens": 4948,
+      "chamadas_llm": 8,
+      "resposta": "Você recebe **R$ 110,00**. A refeição foi convertida para R$ 169,26 (US$ 30 × R$ 5,6419), mas o limite é **R$ 110,00 por refeição**. Fonte: `orbita_politica_reembolso_2026.md`."
+    },
+    {
+      "framework": "LangGraph",
+      "caso": "hotel_capital",
+      "acerto": true,
+      "segundos": 14.38,
+      "tokens": 4851,
+      "chamadas_llm": 7,
+      "resposta": "A empresa reembolsa **R$ 1.350,00**.\n\n**Conta:** 3 diárias × limite de R$ 450,00 = R$ 1.350,00. Dos R$ 1.500,00 pagos, R$ 150,00 excedem o limite.\n\n**Fonte:** `orbita_politica_reembolso_2026.md`, seção 4 — “Limites por categoria”."
+    },
+    {
+      "framework": "OpenAI Agents SDK",
+      "caso": "hotel_capital",
+      "acerto": true,
+      "segundos": 11.62,
+      "tokens": 4064,
+      "chamadas_llm": 7,
+      "resposta": "A empresa reembolsa **R$ 1.350,00**.\n\nConta: 3 diárias × R$ 450,00 (limite por diária para Recife) = R$ 1.350,00. Dos R$ 1.500,00 pagos, R$ 150,00 excedem o limite.\n\nFonte: *orbita_politica_reembolso_2026.md*, seção 4, “Limites por categoria”."
+    },
+    {
+      "framework": "LangGraph",
+      "caso": "vinho",
+      "acerto": true,
+      "segundos": 6.78,
+      "tokens": 2670,
+      "chamadas_llm": 4,
+      "resposta": "Não. Vinho é bebida alcoólica e não é reembolsável, conforme a seção 4 (“Limites por categoria”) da *orbita_politica_reembolso_2026.md*."
+    },
+    {
+      "framework": "OpenAI Agents SDK",
+      "caso": "vinho",
+      "acerto": true,
+      "segundos": 8.65,
+      "tokens": 2781,
+      "chamadas_llm": 4,
+      "resposta": "Não. Vinho não é reembolsável, mesmo dentro do limite de R$ 110,00 por refeição. **Fonte:** `orbita_politica_reembolso_2026.md`."
+    },
+    {
+      "framework": "LangGraph",
+      "caso": "so_cotacao",
+      "acerto": true,
+      "segundos": 5.08,
+      "tokens": 2081,
+      "chamadas_llm": 4,
+      "resposta": "100 euros equivalem a **R$ 603,83**, pela cotação de **R$ 6,0383 por euro** em 21/12/2026."
+    },
+    {
+      "framework": "OpenAI Agents SDK",
+      "caso": "so_cotacao",
+      "acerto": true,
+      "segundos": 6.33,
+      "tokens": 1772,
+      "chamadas_llm": 4,
+      "resposta": "100 euros equivalem a **R$ 603,83**, pela cotação de **R$ 6,0383 por euro** usada pela ferramenta de conversão hoje (21/12/2026)."
+    },
+    {
+      "framework": "LangGraph",
+      "caso": "limite_vigente",
+      "acerto": true,
+      "segundos": 5.57,
+      "tokens": 2617,
+      "chamadas_llm": 4,
+      "resposta": "O limite é **R$ 110,00 por refeição** em viagem.  \n**Fonte:** `orbita_politica_reembolso_2026.md`, seção 4 — “Limites por categoria”."
+    },
+    {
+      "framework": "OpenAI Agents SDK",
+      "caso": "limite_vigente",
+      "acerto": true,
+      "segundos": 5.75,
+      "tokens": 2520,
+      "chamadas_llm": 4,
+      "resposta": "O limite é **R$ 110,00 por refeição**. Fonte: *orbita_politica_reembolso_2026.md*, seção 4 (“Limites por categoria”)."
+    },
+    {
+      "framework": "LangGraph",
+      "caso": "refeicao_dolar",
+      "acerto": true,
+      "segundos": 12.99,
+      "tokens": 5837,
+      "chamadas_llm": 8,
+      "resposta": "Você recebe **R$ 110,00**, o limite por refeição em viagem em Nova York (*orbita_politica_reembolso_2026.md*).\n\nConta: US$ 30,00 × R$ 5,6419 = R$ 169,26; como esse valor excede o limite de R$ 110,00, o reembolso fica em **R$ 110,00**. Cotação usada: 21/12/2026."
+    },
+    {
+      "framework": "OpenAI Agents SDK",
+      "caso": "refeicao_dolar",
+      "acerto": true,
+      "segundos": 13.11,
+      "tokens": 4930,
+      "chamadas_llm": 8,
+      "resposta": "Você receberá **R$ 110,00**.\n\n**Conta:** US$ 30,00 × R$ 5,6419 = R$ 169,26; aplica-se o limite de **R$ 110,00 por refeição**.\n\n**Fonte:** *orbita_politica_reembolso_2026.md*, seção 4 (“Limites por categoria”)."
+    },
+    {
+      "framework": "LangGraph",
+      "caso": "hotel_capital",
+      "acerto": true,
+      "segundos": 13.78,
+      "tokens": 5226,
+      "chamadas_llm": 7,
+      "resposta": "A empresa reembolsa **R$ 1.350,00**.\n\nConta: 3 diárias × R$ 450,00 por diária = R$ 1.350,00. Como a despesa foi de R$ 1.500,00, R$ 150,00 excedem o limite.\n\nFonte: *orbita_politica_reembolso_2026.md*, seção 4 — “Limites por categoria” (Hospedagem em capitais)."
+    },
+    {
+      "framework": "OpenAI Agents SDK",
+      "caso": "hotel_capital",
+      "acerto": true,
+      "segundos": 12.68,
+      "tokens": 4382,
+      "chamadas_llm": 7,
+      "resposta": "A empresa reembolsa **R$ 1.350,00**.\n\n**Conta:** R$ 450,00 por diária × 3 diárias = R$ 1.350,00. Dos R$ 1.500,00 pagos, R$ 150,00 excedem o limite.\n\n**Fonte:** `orbita_politica_reembolso_2026.md`, seção 4 — Limites por categoria (Recife, categoria capitais)."
+    },
+    {
+      "framework": "LangGraph",
+      "caso": "vinho",
+      "acerto": true,
+      "segundos": 6.34,
+      "tokens": 2644,
+      "chamadas_llm": 4,
+      "resposta": "Não. Vinho é uma bebida alcoólica e não é reembolsável. **Fonte:** *orbita_politica_reembolso_2026.md*, seção 4 (“Limites por categoria”)."
+    },
+    {
+      "framework": "OpenAI Agents SDK",
+      "caso": "vinho",
+      "acerto": true,
+      "segundos": 6.64,
+      "tokens": 2634,
+      "chamadas_llm": 4,
+      "resposta": "Não. Vinho é bebida alcoólica e não é reembolsável, conforme a seção 4 (“Limites por categoria”) da `orbita_politica_reembolso_2026.md`."
+    },
+    {
+      "framework": "LangGraph",
+      "caso": "so_cotacao",
+      "acerto": true,
+      "segundos": 6.36,
+      "tokens": 2333,
+      "chamadas_llm": 4,
+      "resposta": "100 euros equivalem a **R$ 603,92** pela cotação de **21/12/2026**.\n\n**Cálculo:** 100 × R$ 6,0392 = R$ 603,92.  \n**Fonte:** serviço de conversão consultado."
+    },
+    {
+      "framework": "OpenAI Agents SDK",
+      "caso": "so_cotacao",
+      "acerto": true,
+      "segundos": 6.77,
+      "tokens": 1672,
+      "chamadas_llm": 4,
+      "resposta": "€ 100 equivalem a **R$ 603,92**, pela cotação de **R$ 6,0392 por euro** em 21/12/2026."
+    },
+    {
+      "framework": "LangGraph",
+      "caso": "limite_vigente",
+      "acerto": true,
+      "segundos": 6.62,
+      "tokens": 2622,
+      "chamadas_llm": 4,
+      "resposta": "O limite é **R$ 110,00 por refeição**.  \n**Fonte:** `orbita_politica_reembolso_2026.md`, seção 4 — “Limites por categoria”."
+    },
+    {
+      "framework": "OpenAI Agents SDK",
+      "caso": "limite_vigente",
+      "acerto": true,
+      "segundos": 5.86,
+      "tokens": 2519,
+      "chamadas_llm": 4,
+      "resposta": "O limite é **R$ 110,00 por refeição em viagem**.  \n**Fonte:** *orbita_politica_reembolso_2026.md*, seção 4, “Limites por categoria”."
+    },
+    {
+      "framework": "LangGraph",
+      "caso": "refeicao_dolar",
+      "acerto": true,
+      "segundos": 15.54,
+      "tokens": 6657,
+      "chamadas_llm": 8,
+      "resposta": "Você receberia **R$ 110,00**. O limite é de **R$ 110,00 por refeição** (*orbita_politica_reembolso_2026.md*, seção 4).\n\nConta: **US$ 30,00 × R$ 5,6419 = R$ 169,26**; como esse valor excede o limite, o reembolso fica em **R$ 110,00**. A cotação usada foi de **21/12/2026**."
+    },
+    {
+      "framework": "OpenAI Agents SDK",
+      "caso": "refeicao_dolar",
+      "acerto": true,
+      "segundos": 12.82,
+      "tokens": 4979,
+      "chamadas_llm": 8,
+      "resposta": "Você receberá **R$ 110,00**. A refeição custou **US$ 30,00 × R$ 5,6419 = R$ 169,26**, mas o limite por refeição é **R$ 110,00**; portanto, R$ 59,26 excedem o limite.\n\n**Fonte do limite:** *orbita_politica_reembolso_2026.md*, seção 3. Cotação usada: 21/12/2026."
+    },
+    {
+      "framework": "LangGraph",
+      "caso": "hotel_capital",
+      "acerto": true,
+      "segundos": 14.33,
+      "tokens": 5613,
+      "chamadas_llm": 7,
+      "resposta": "O reembolso é de **R$ 1.350,00**: R$ 450,00 por diária × 3 diárias. Dos R$ 1.500,00 pagos, **R$ 150,00 excedem o limite**.\n\n**Fonte:** `orbita_politica_reembolso_2026.md` — limite para hospedagem em capitais, por diária. A política também exige aprovação prévia do diretor da área para despesas acima de R$ 800,00."
+    },
+    {
+      "framework": "OpenAI Agents SDK",
+      "caso": "hotel_capital",
+      "acerto": true,
+      "segundos": 10.06,
+      "tokens": 4153,
+      "chamadas_llm": 7,
+      "resposta": "O reembolso é de **R$ 1.350,00**.\n\nConta: limite de R$ 450,00 por diária × 3 diárias = R$ 1.350,00.\n\nFonte: `orbita_politica_reembolso_2026.md`, seção 4 (“Limites por categoria”)."
+    },
+    {
+      "framework": "LangGraph",
+      "caso": "vinho",
+      "acerto": true,
+      "segundos": 7.19,
+      "tokens": 2914,
+      "chamadas_llm": 4,
+      "resposta": "Não. Vinho não é reembolsável, mesmo durante viagem. Fonte: *orbita_politica_reembolso_2026.md*, seção 4, “Limites por categoria”."
+    },
+    {
+      "framework": "OpenAI Agents SDK",
+      "caso": "vinho",
+      "acerto": true,
+      "segundos": 6.36,
+      "tokens": 2738,
+      "chamadas_llm": 4,
+      "resposta": "Não. Vinho não é reembolsável, mesmo dentro do limite da refeição. **Fonte:** *orbita_politica_reembolso_2026.md*, seção 4 (“Limites por categoria”)."
+    },
+    {
+      "framework": "LangGraph",
+      "caso": "so_cotacao",
+      "acerto": true,
+      "segundos": 6.19,
+      "tokens": 2395,
+      "chamadas_llm": 4,
+      "resposta": "100 euros equivalem a **R$ 603,92**, pela cotação de **€1 = R$ 6,0392**.\n\n**Conta:** 100 × 6,0392 = 603,92.  \n**Fonte:** ferramenta de conversão, cotação de 21/12/2026 às 20:28; ela não informa uma fonte de mercado específica."
+    },
+    {
+      "framework": "OpenAI Agents SDK",
+      "caso": "so_cotacao",
+      "acerto": true,
+      "segundos": 5.79,
+      "tokens": 1580,
+      "chamadas_llm": 4,
+      "resposta": "Pela cotação informada para 21/12/2026, €100 = **R$ 603,92** (100 × R$ 6,0392/€)."
+    }
+  ]
+}

@@ -1,0 +1,356 @@
+{
+  "experimento": "hierarquico-pos-correcao-2c6fa732",
+  "linhas": [
+    {
+      "caso": "reserva_quilometragem",
+      "run_id": "01a29af5-1d48-743e-9e1a-5f44660f1f33",
+      "erro": null,
+      "answer": "Você recebe **R$ 162,00**: R$ 1,35/km × 120 km = R$ 162,00. (`orbita_politica_reembolso_2026.md`, seção 4)\n\nComo o valor não passa de R$ 800,00, a regra de aprovação prévia para despesas acima desse valor não se aplica. Para solicitar, lance a despesa no Recibo+ em até 15 dias e anexe a documentação exigida. (`orbita_politica_reembolso_2026.md`, seção 3)",
+      "tools": [
+        "search_policies",
+        "calculate_reimbursement"
+      ],
+      "agents": [
+        "pesquisador_politicas",
+        "analista_despesas"
+      ],
+      "revisions": 0,
+      "decision": "aprovar",
+      "seconds": 17.62,
+      "tokens": 15362,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "A resposta calcula corretamente 120 km × R$ 1,35/km = R$ 162,00 e os detalhes adicionais não contradizem a referência."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: search_policies"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "search_policies → calculate_reimbursement"
+        }
+      }
+    },
+    {
+      "caso": "reserva_quilometragem",
+      "run_id": "01a29af5-1d20-72de-88b8-1312d35d9bdd",
+      "erro": null,
+      "answer": "Você recebe **R$ 162,00**: 120 km × R$ 1,35/km. A taxa consta em `orbita_politica_reembolso_2026.md`, seção 4. Não é necessária aprovação prévia pelo valor, pois o total não ultrapassa R$ 800,00. Para solicitar, lance no Recibo+ em até 15 dias e anexe nota fiscal ou cupom fiscal, conforme a seção 3 do mesmo arquivo.",
+      "tools": [
+        "search_policies",
+        "calculate_reimbursement"
+      ],
+      "agents": [
+        "pesquisador_politicas",
+        "analista_despesas"
+      ],
+      "revisions": 0,
+      "decision": "aprovar",
+      "seconds": 19.98,
+      "tokens": 15702,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "A resposta apresenta o valor correto de R$ 162,00 com o cálculo indicado; os detalhes adicionais não contradizem a referência."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: search_policies"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "search_policies → calculate_reimbursement"
+        }
+      }
+    },
+    {
+      "caso": "reserva_quilometragem",
+      "run_id": "01a29af5-1d38-7edf-9abc-fb85452878c2",
+      "erro": null,
+      "answer": "Pelos 120 km, o reembolso é **R$ 162,00**: 120 × R$ 1,35/km. (*orbita_politica_reembolso_2026.md*)\n\nComo o valor fica abaixo de R$ 800, não exige aprovação prévia do diretor da área. Lance no Recibo+ em até 15 dias e anexe o comprovante exigido pela política.",
+      "tools": [
+        "search_policies",
+        "search_policies",
+        "calculate_reimbursement"
+      ],
+      "agents": [
+        "pesquisador_politicas",
+        "analista_despesas"
+      ],
+      "revisions": 0,
+      "decision": "aprovar",
+      "seconds": 26.39,
+      "tokens": 22245,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "A resposta apresenta o valor de R$ 162,00 e o cálculo de 120 km × R$ 1,35/km, conforme a referência; os detalhes adicionais não a contradizem."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: search_policies"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "search_policies → search_policies → calculate_reimbursement"
+        }
+      }
+    },
+    {
+      "caso": "reserva_quilometragem",
+      "run_id": "01a29af5-5783-708e-9f22-8850d5b03e72",
+      "erro": null,
+      "answer": "Você recebe **R$ 162,00**: R$ 1,35/km × 120 km. Não é necessária aprovação prévia, pois o valor fica abaixo de R$ 800,00. Fonte: `orbita_politica_reembolso_2026.md`.",
+      "tools": [
+        "search_policies",
+        "calculate_reimbursement"
+      ],
+      "agents": [
+        "pesquisador_politicas",
+        "analista_despesas"
+      ],
+      "revisions": 0,
+      "decision": "aprovar",
+      "seconds": 18.48,
+      "tokens": 15878,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "A resposta apresenta corretamente o cálculo de R$ 162,00, e os detalhes adicionais não contradizem a referência."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: search_policies"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "search_policies → calculate_reimbursement"
+        }
+      }
+    },
+    {
+      "caso": "reserva_quilometragem",
+      "run_id": "01a29af5-644d-7e66-8f7b-aa00e6401c23",
+      "erro": null,
+      "answer": "Você recebe **R$ 162,00**: 120 km × R$ 1,35/km. **Nada fica por sua conta**, e não é necessária aprovação prévia, pois o valor não supera R$ 800,00. (*orbita_politica_reembolso_2026.md*, seções 3 e 4.)",
+      "tools": [
+        "search_policies",
+        "calculate_reimbursement"
+      ],
+      "agents": [
+        "pesquisador_politicas",
+        "analista_despesas"
+      ],
+      "revisions": 0,
+      "decision": "aprovar",
+      "seconds": 20.71,
+      "tokens": 16021,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "A resposta apresenta corretamente o cálculo de R$ 162,00, e os detalhes adicionais não contradizem a referência."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: search_policies"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "search_policies → calculate_reimbursement"
+        }
+      }
+    },
+    {
+      "caso": "so_cotacao",
+      "run_id": "01a29af5-1d32-759e-95d5-dc7b87abf490",
+      "erro": null,
+      "answer": "100 euros dão **R$ 603,83**, pela cotação do dia de **21/12/2026**: 100 × R$ 6,0383.",
+      "tools": [
+        "convert_currency"
+      ],
+      "agents": [
+        "analista_despesas"
+      ],
+      "revisions": 0,
+      "decision": "aprovar",
+      "seconds": 10.12,
+      "tokens": 6992,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "A resposta informa o valor em reais, a cotação usada e a data correspondente."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: convert_currency"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "convert_currency"
+        }
+      }
+    },
+    {
+      "caso": "so_cotacao",
+      "run_id": "01a29af5-1d3f-7a03-b26d-1b1f31d2de61",
+      "erro": null,
+      "answer": "100 euros dão **R$ 603,83**. Conta: 100 × 6,0383 = 603,83, usando a cotação de **R$ 6,0383 por euro**. Fonte: cotação do dia — **21/12/2026**.",
+      "tools": [
+        "convert_currency"
+      ],
+      "agents": [
+        "analista_despesas"
+      ],
+      "revisions": 1,
+      "decision": "aprovar",
+      "seconds": 14.55,
+      "tokens": 10926,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "A resposta informa o valor em reais e especifica tanto a cotação usada quanto a data."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: convert_currency"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "convert_currency"
+        }
+      }
+    },
+    {
+      "caso": "so_cotacao",
+      "run_id": "01a29af5-463f-7895-ae43-b04a9d888bf5",
+      "erro": null,
+      "answer": "Hoje, 21/12/2026, 100 euros equivalem a **R$ 603,83**, pela cotação do dia de **R$ 6,0383 por euro**.\n\nCálculo: 100 × 6,0383 = R$ 603,83.",
+      "tools": [
+        "convert_currency"
+      ],
+      "agents": [
+        "analista_despesas"
+      ],
+      "revisions": 0,
+      "decision": "aprovar",
+      "seconds": 7.69,
+      "tokens": 6730,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "A resposta informa o valor em reais, a cotação utilizada e a data, atendendo à referência."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: convert_currency"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "convert_currency"
+        }
+      }
+    },
+    {
+      "caso": "so_cotacao",
+      "run_id": "01a29af5-6cbb-7371-bcb8-2cf523905daf",
+      "erro": null,
+      "answer": "100 euros equivalem a **R$ 603,83**, pela cotação de **1 EUR = R$ 6,0383** de hoje, **21/12/2026**.  \nConta: 100 × 6,0383 = **603,83**.",
+      "tools": [
+        "convert_currency"
+      ],
+      "agents": [
+        "analista_despesas"
+      ],
+      "revisions": 0,
+      "decision": "aprovar",
+      "seconds": 8.57,
+      "tokens": 6913,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "A resposta informa o valor em reais e apresenta tanto a cotação usada quanto a data."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: convert_currency"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "convert_currency"
+        }
+      }
+    },
+    {
+      "caso": "so_cotacao",
+      "run_id": "01a29af5-63e3-7bfe-8ac5-d5b2b9063489",
+      "erro": null,
+      "answer": "100 euros equivalem a **R$ 603,83** hoje, pela cotação do dia **21/12/2026** (1 EUR = R$ 6,0383).\n\n**Conta:** 100 × 6,0383 = 603,83.",
+      "tools": [
+        "convert_currency"
+      ],
+      "agents": [
+        "analista_despesas"
+      ],
+      "revisions": 1,
+      "decision": "aprovar",
+      "seconds": 12.42,
+      "tokens": 10881,
+      "notas": {
+        "resposta_correta": {
+          "score": 1,
+          "comment": "Informa o valor em reais, a cotação usada e a data correspondente."
+        },
+        "fatos_obrigatorios": {
+          "score": 1,
+          "comment": "ok"
+        },
+        "primeiro_passo": {
+          "score": 1,
+          "comment": "primeira: convert_currency"
+        },
+        "trajetoria": {
+          "score": 1,
+          "comment": "convert_currency"
+        }
+      }
+    }
+  ]
+}

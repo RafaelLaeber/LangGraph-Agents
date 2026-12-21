@@ -29,7 +29,7 @@ from agentic_rag.guardrails.untrusted import wrap_untrusted
 logger = logging.getLogger(__name__)
 
 
-def _envelop_tool_result(
+def envelop_tool_result(
     request: ToolCallRequest,
     handler: Callable[[ToolCallRequest], ToolMessage | Command],
 ) -> ToolMessage | Command:
@@ -45,7 +45,7 @@ def _envelop_tool_result(
 
 
 # Tipado como genérico para servir a qualquer agente (o decorator inferiria contexto None)
-untrusted_tool_results: AgentMiddleware[Any, Any, Any] = wrap_tool_call(_envelop_tool_result)
+untrusted_tool_results: AgentMiddleware[Any, Any, Any] = wrap_tool_call(envelop_tool_result)
 
 
 PROMPT_PROTECTION_NODE = "PromptProtection.before_agent"  # nome do nó no grafo/stream

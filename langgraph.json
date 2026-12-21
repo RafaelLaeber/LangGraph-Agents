@@ -1,0 +1,9 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "vega": "./src/agentic_rag/multiagent/platform.py:vega",
+    "vega_react": "./src/agentic_rag/multiagent/platform.py:vega_react"
+  },
+  "env": ".env",
+  "python_version": "3.12"
+}

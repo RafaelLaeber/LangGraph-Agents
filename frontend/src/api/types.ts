@@ -11,7 +11,44 @@ export type UserUpdate = Partial<UserCreate>
 export type ConversationSummary = { id: string; title: string; updated_at: string }
 export type ToolCall = { name: string; args: Record<string, unknown> }
 export type Message = { role: 'user' | 'assistant'; content: string; tools: ToolCall[] }
-export type ConversationDetail = { id: string; title: string; messages: Message[] }
+export type ConversationDetail = {
+  id: string
+  title: string
+  messages: Message[]
+  pending_approval: Approval | null
+}
+export type AgentStep = {
+  agent: string
+  label: string
+  status: 'submitted' | 'working' | 'completed' | 'failed'
+  task_id: string
+}
+export type Vote = { voter: string; approve: boolean; weight: number; reason: string }
+export type Verification = {
+  decision: 'aprovar' | 'revisar' | 'escalar'
+  score: number
+  votes: Vote[]
+}
+export type Approval = {
+  id: string
+  kind: 'reembolso'
+  category: string
+  description: string
+  amount_brl: number
+  limit_brl: number | null
+  requires_director: boolean
+  warnings: string[]
+}
+export type ApprovalChanges = {
+  amount_brl?: number
+  category?: string
+  description?: string
+}
+export type ApprovalDecision = {
+  action: 'approve' | 'edit' | 'reject'
+  changes?: ApprovalChanges
+  comment?: string
+}
 export type DataFile = { name: string; size: number }
 export type UploadCheck = {
   name: string
@@ -40,6 +77,9 @@ export type ChatEvent =
   | { type: 'token'; data: { text: string } }
   | { type: 'reset'; data: Record<string, never> }
   | { type: 'tool'; data: ToolCall }
+  | { type: 'agent'; data: AgentStep }
+  | { type: 'verification'; data: Verification }
+  | { type: 'approval'; data: Approval }
   | { type: 'answer'; data: { content: string; tools: ToolCall[] } }
   | { type: 'error'; data: { message: string } }
   | { type: 'done'; data: Record<string, never> }

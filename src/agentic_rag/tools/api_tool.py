@@ -35,6 +35,10 @@ def fetch_quote(currency: str) -> Quote:
     """
     settings = get_settings()
     code = currency.strip().upper()
+    if settings.vega_offline:
+        from agentic_rag.offline import offline_quote
+
+        return offline_quote(code)
     url = f"{settings.exchange_api_url}/{code}-BRL"
     try:
         response = httpx.get(url, timeout=settings.exchange_timeout)
@@ -93,4 +97,39 @@ def convert_currency(amount: float, currency: str) -> str:
     return (
         f"{value} {quote.code} × {quote.rate} BRL/{quote.code} = {total} BRL "
         f"(cotação de {quote.date})"
+    )
+
+
+@tool
+def calculate_reimbursement(
+    amount_brl: float | None = None, unit_limit_brl: float | None = None, units: float = 1
+) -> str:
+    """Calcula quanto de uma despesa é reembolsável, aplicando o limite da política.
+
+    A conta já vem pronta: use o resultado, não refaça a conta.
+
+    Args:
+        amount_brl: Valor total da despesa em reais (converta antes, se for outra moeda). Omita
+            quando a empresa paga uma taxa por unidade, como a quilometragem.
+        unit_limit_brl: Limite ou taxa da política por unidade (refeição, diária, dia ou km).
+            Omita se a categoria não tiver limite.
+        units: Quantidade de unidades, ex.: 3 diárias ou 120 km.
+    """
+    if amount_brl is None:
+        if unit_limit_brl is None or unit_limit_brl <= 0 or units <= 0:
+            return "Informe o valor da despesa ou uma taxa e uma quantidade maiores que zero."
+        rate = Decimal(str(unit_limit_brl))
+        value = (rate * Decimal(str(units))).quantize(CENTS, rounding=ROUND_HALF_UP)
+        return f"Taxa: {rate:.2f} × {units:g} = {value} BRL; reembolsável: {value} BRL"
+    total = Decimal(str(amount_brl))
+    if not total.is_finite() or total <= 0 or units <= 0:
+        return "O valor da despesa e a quantidade devem ser maiores que zero."
+    if unit_limit_brl is None:
+        return f"Despesa de {total.quantize(CENTS)} BRL sem limite informado."
+    limit = (Decimal(str(unit_limit_brl)) * Decimal(str(units))).quantize(CENTS)
+    refund = min(total, limit).quantize(CENTS, rounding=ROUND_HALF_UP)
+    excess = (total - refund).quantize(CENTS, rounding=ROUND_HALF_UP)
+    return (
+        f"Despesa: {total.quantize(CENTS)} BRL; limite: {unit_limit_brl:.2f} × {units:g} = "
+        f"{limit} BRL; reembolsável: {refund} BRL; excedente do colaborador: {excess} BRL"
     )

@@ -4,7 +4,7 @@ import logging
 
 from langchain.tools import ToolRuntime
 from langchain_core.tools import tool
-from langgraph.store.sqlite import SqliteStore
+from langgraph.store.base import BaseStore
 
 from agentic_rag.guardrails.memory import MemoryRejectedError, validate_memory
 from agentic_rag.memory.store import (
@@ -38,7 +38,7 @@ def save_memory(content: str, runtime: ToolRuntime[UserContext]) -> str:
         content: Fato curto e autocontido, em terceira pessoa (ex.: "Trabalha no time de vendas").
     """
     store = runtime.store
-    if not isinstance(store, SqliteStore):
+    if not isinstance(store, BaseStore):
         return _UNAVAILABLE
     user_id = runtime.context.user_id
     try:
@@ -68,7 +68,7 @@ def update_memory(memory_id: str, content: str, runtime: ToolRuntime[UserContext
         content: Novo texto completo do fato, curto e em terceira pessoa.
     """
     store = runtime.store
-    if not isinstance(store, SqliteStore):
+    if not isinstance(store, BaseStore):
         return _UNAVAILABLE
     user_id = runtime.context.user_id
     try:
@@ -94,7 +94,7 @@ def delete_memory(memory_id: str, runtime: ToolRuntime[UserContext]) -> str:
         memory_id: Id do fato, exatamente como aparece entre colchetes na memória.
     """
     store = runtime.store
-    if not isinstance(store, SqliteStore):
+    if not isinstance(store, BaseStore):
         return _UNAVAILABLE
     user_id = runtime.context.user_id
     if not delete_user_memory(store, user_id, memory_id):

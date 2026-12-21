@@ -8,6 +8,7 @@ from fastapi.security import APIKeyCookie, HTTPAuthorizationCredentials, HTTPBea
 from agentic_rag.agent.agent import Agent
 from agentic_rag.auth.store import User, get_session_user
 from agentic_rag.auth.tokens import decode_access_token
+from agentic_rag.memory.store import UserContext
 
 ACCESS_COOKIE = "vega_access"  # JWT de acesso, curto, enviado a toda a API
 REFRESH_COOKIE = "vega_refresh"  # refresh token, longo, enviado só a /api/auth
@@ -65,6 +66,11 @@ def admin_user(user: Annotated[User, Depends(current_user)]) -> User:
 def get_agent_dep(request: Request) -> Agent:
     agent: Agent = request.app.state.agent
     return agent
+
+
+def user_context(user: User) -> UserContext:
+    """Contexto do agente. O papel vem do banco: administrador tem alçada de diretor."""
+    return UserContext(user_id=user.id, role="diretor" if user.is_admin else "colaborador")
 
 
 CurrentUser = Annotated[User, Depends(current_user)]

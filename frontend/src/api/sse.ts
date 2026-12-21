@@ -1,6 +1,17 @@
 import type { ChatEvent } from './types'
 
-const KNOWN = new Set(['conversation', 'token', 'reset', 'tool', 'answer', 'error', 'done'])
+const KNOWN = new Set([
+  'conversation',
+  'token',
+  'reset',
+  'tool',
+  'agent',
+  'verification',
+  'approval',
+  'answer',
+  'error',
+  'done',
+])
 
 /** Converte um bloco SSE (linhas "event:" e "data:") em evento tipado; ignora o que não entende. */
 function parseBlock(block: string): ChatEvent | null {

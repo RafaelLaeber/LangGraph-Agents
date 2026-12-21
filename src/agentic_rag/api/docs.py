@@ -8,8 +8,8 @@ from typing import Any
 from agentic_rag.api.schemas import ErrorOut
 
 DESCRIPTION = """
-API do **Assistente Vega**: um agente RAG que responde sobre as políticas e documentos internos
-de uma empresa e calcula reembolsos de despesas no exterior com a cotação real da moeda.
+API do **Assistente Vega**: um sistema multiagente que responde sobre as políticas e documentos
+internos de uma empresa e calcula reembolsos de despesas no exterior com a cotação real da moeda.
 
 ## Autenticação
 
@@ -51,12 +51,17 @@ TAGS: list[dict[str, Any]] = [
     {"name": "auth", "description": "Registro, login, logout e usuário da sessão."},
     {"name": "chat", "description": "Conversa com o agente, com a resposta em streaming (SSE)."},
     {
+        "name": "a2a",
+        "description": "Agentes especializados pelo protocolo A2A: cartões e tarefas (JSON-RPC).",
+    },
+    {"name": "reimbursements", "description": "Reembolsos decididos pelo usuário logado."},
+    {
         "name": "conversations",
         "description": "Histórico de conversas do usuário logado: listar, abrir e apagar.",
     },
     {
         "name": "documents",
-        "description": "Base de conhecimento (`data/raw` e Astra DB). **Só administradores.**",
+        "description": "Base de conhecimento (`data/raw` e vector store). **Só administradores.**",
     },
     {
         "name": "users",

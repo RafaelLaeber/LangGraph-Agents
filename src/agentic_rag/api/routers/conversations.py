@@ -16,6 +16,7 @@ from agentic_rag.memory.conversations import (
     list_conversations,
     load_conversation,
 )
+from agentic_rag.services.chat import pending_approval
 
 router = APIRouter(prefix="/api/conversations", tags=["conversations"])
 
@@ -49,7 +50,9 @@ def list_all(user: CurrentUser) -> list[ConversationSummaryOut]:
     response_description="Conversa com todas as mensagens.",
     responses=errors(401, _NOT_FOUND_DOC),
 )
-def get_one(user: CurrentUser, conversation_id: str = ConversationId) -> ConversationOut:
+def get_one(
+    user: CurrentUser, agent: AgentDep, conversation_id: str = ConversationId
+) -> ConversationOut:
     """Conversa completa, com as mensagens em ordem e as ferramentas usadas em cada resposta.
 
     A conversa de outro usuário responde `404`, como se não existisse.
@@ -65,7 +68,12 @@ def get_one(user: CurrentUser, conversation_id: str = ConversationId) -> Convers
         )
         for m in load_conversation(user.id, conversation_id)
     ]
-    return ConversationOut(id=conversation.id, title=conversation.title, messages=messages)
+    return ConversationOut(
+        id=conversation.id,
+        title=conversation.title,
+        messages=messages,
+        pending_approval=pending_approval(agent, conversation_id),
+    )
 
 
 @router.delete(
