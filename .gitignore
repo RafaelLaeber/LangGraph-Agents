@@ -1,0 +1,20 @@
+.env
+.venv/
+
+# Arquivos gerados pelo Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Caches das ferramentas
+.ruff_cache/
+.mypy_cache/
+
+# Dados gerados localmente
+storage/
+
+#Arquivo pessoal
+explicacao.md
+# Frontend
+frontend/node_modules/
+frontend/dist/
