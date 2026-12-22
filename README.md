@@ -4,7 +4,7 @@
 
 O Vega não depende de uma empresa específica: ele responde com base nos documentos de `data/raw`. A base que acompanha o projeto é de exemplo, de uma empresa fictícia (Órbita Tecnologia). Para usar com outra empresa, troque os documentos e gere os embeddings de novo.
 
-Projeto da disciplina **Arquiteturas Multiagentes com LangGraph** (pós-graduação Infnet), evolução do agente único da disciplina de LangChain. Usa **LangGraph 1.x**, **OpenAI**, **Supabase (PGVector)** e **LangSmith**, com API em **FastAPI**, interface em **React** e uma CLI.
+Projeto da disciplina **Arquiteturas Multiagentes com LangGraph** (pós-graduação Infnet), evolução do agente único da disciplina de LangChain. O [relatório técnico](entregaveis/rafael_portugal_ai-agents_langgraph-multiagent.pdf) explica as decisões, e o [vídeo](https://www.youtube.com/watch?v=Bbm8UzISBAI) mostra o sistema em execução. Usa **LangGraph 1.x**, **OpenAI**, **Supabase (PGVector)** e **LangSmith**, com API em **FastAPI**, interface em **React** e uma CLI.
 
 **Sem chaves de API?** O [modo offline](#modo-offline-sem-chaves) roda o sistema inteiro com um modelo simulado.
 
@@ -147,6 +147,7 @@ supabase/migrations/       # tabela do vector store
 langgraph.json             # configuração da LangGraph Platform
 data/raw/                  # documentos de entrada
 docs/api.md                # contrato da API
+entregaveis/               # relatório técnico em PDF e imagens das execuções
 ```
 
 ## Requisitos
@@ -400,6 +401,7 @@ O Vega segue o versionamento semântico (`MAJOR.MINOR.PATCH`). As regras de quan
 
 | Versão | Principais mudanças |
 |---|---|
+| **3.0.1** | Relatório técnico e evidências de execução na pasta `entregaveis/`. Só documentação. |
 | **3.0.0** | Sistema multiagente em LangGraph: roteador, supervisor hierárquico com especialistas via A2A, blackboard, consenso ponderado, watchdog e aprovação humana de reembolsos. PGVector no Supabase, modo offline, CLI, LangGraph Platform, avaliação no LangSmith e testes. Quebra compatibilidade: eventos SSE novos (`agent`, `verification`, `approval`) e `answer` com `result`; `POST /api/chat` pode responder `409`; os documentos precisam ser indexados de novo no Supabase. |
 | **2.0.1** | Tela de login com a logo e o nome centralizados, sem o subtítulo, e a versão do projeto no rodapé (lida do `frontend/package.json` no build). |
 | **2.0.0** | Autenticação JWT: JWT de acesso (15 min, cookie `vega_access` ou header `Bearer`) e refresh token (7 dias, cookie `vega_refresh`), com renovação automática na interface e revogação imediata. Quebra compatibilidade: o cookie `vega_session` deixou de valer (todos entram de novo) e login e registro passaram a responder `{user, access_token, ...}`. Também: aba **Gerenciar usuários** (criar, editar e apagar contas), exclusão de documentos um a um ou de todos, e rolagem nas listas longas. |
